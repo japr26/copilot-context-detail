@@ -2,6 +2,12 @@
 
 All notable changes to **copilot-context-detail** are documented here. Versions follow semantic versioning.
 
+## [3.0.1] — 2026-12-22
+
+### Changed
+
+- Removed the muted `solo lectura` / `read-only` pill from the canvas header (main panel). The footer note, the canvas status returned when opening the panel and the read-only behavior are unchanged.
+
 ## [3.0.0] — 2026-12-22
 
 Phase 3: throughput (`tk/s`), hardening and public distribution.
