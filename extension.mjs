@@ -27,6 +27,7 @@ import {
     sseCapacityExceeded
 } from "./http-guard.mjs";
 import { registerSseClient } from "./sse.mjs";
+import { fallbackInstanceId, openContextDetailCanvas } from "./command-open.mjs";
 
 const CANVAS_ID = "context-detail";
 const EXTENSION_DIR = dirname(fileURLToPath(import.meta.url));
@@ -869,8 +870,9 @@ async function commandCheck(entry, ctx) {
         title: canvas?.title,
         hasUrl: Boolean(canvas?.url)
     }));
+    const commandInstanceIds = new Set([canonical, fallbackInstanceId(canonical)]);
     result.openedOrFocused = result.openAfter.some(
-        (canvas) => canvas.canvasId === CANVAS_ID && canvas.instanceId === canonical
+        (canvas) => canvas.canvasId === CANVAS_ID && commandInstanceIds.has(canvas.instanceId)
     );
     result.steps.push({ step: "listOpen", ok: Boolean(entry.server), openCount: result.openAfter.length });
     result.entryServerActive = Boolean(entry.server && entry.server.listening);
@@ -898,16 +900,24 @@ async function handleContextDetailCommand(commandContext) {
         if (typeof session?.rpc?.canvas?.open !== "function") {
             throw new Error("session.rpc.canvas.open no está disponible");
         }
-        const opened = await session.rpc.canvas.open(request);
+        const canvas = session.rpc.canvas;
+        const { request: openedRequest, opened, attempts } = await openContextDetailCanvas({
+            canvas,
+            canvasId: CANVAS_ID,
+            instanceId: canonical,
+            input: request.input,
+            close: typeof canvas.close === "function" ? (params) => canvas.close(params) : undefined
+        });
         appendJsonLine(logPath, {
             at: nowIso(),
             event: "command_open_ok",
-            instanceId: opened?.instanceId ?? null,
-            canvasId: opened?.canvasId ?? null,
+            instanceId: opened?.instanceId ?? openedRequest.instanceId,
+            canvasId: opened?.canvasId ?? openedRequest.canvasId,
             extensionId: opened?.extensionId ?? null,
             title: opened?.title ?? null,
             hasUrl: Boolean(opened?.url),
-            status: opened?.status ?? null
+            status: opened?.status ?? null,
+            attempts
         });
         try {
             await session.log("Context detail abierto en el panel lateral.", { ephemeral: true });

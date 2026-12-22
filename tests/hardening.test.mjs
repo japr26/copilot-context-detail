@@ -26,6 +26,7 @@ import {
 } from "../history.mjs";
 import { registerSseClient, SSE_HEARTBEAT_MS } from "../sse.mjs";
 import { attachSession, createEntry } from "../collector.mjs";
+import { fallbackInstanceId, isCanvasOwnershipError, openContextDetailCanvas } from "../command-open.mjs";
 
 const read = (relative) => fs.readFileSync(new URL(relative, import.meta.url), "utf8");
 const manifest = JSON.parse(read("../extension.json"));
@@ -67,7 +68,7 @@ test("manifest declares exactly the expected command, canvas and actions with al
     assert.deepEqual(copilotManifest, { name: "context-detail", version: 1 });
 
     // stdout is reserved for JSON-RPC: no console.log or unsafe DOM sinks in shipped code.
-    for (const file of ["extension.mjs", "collector.mjs", "history.mjs", "model.mjs", "i18n.mjs", "sanitize.mjs", "http-guard.mjs", "sse.mjs", "renderer.js"]) {
+    for (const file of ["extension.mjs", "collector.mjs", "history.mjs", "model.mjs", "i18n.mjs", "sanitize.mjs", "http-guard.mjs", "sse.mjs", "command-open.mjs", "renderer.js"]) {
         const source = read(`../${file}`);
         assert.equal(/console\.log\s*\(/.test(source), false, `console.log found in ${file}`);
         assert.equal(/innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\s*\(|new Function\s*\(/.test(source), false, `unsafe sink found in ${file}`);
@@ -379,6 +380,110 @@ test("SSE clients stay registered until the response closes and release exactly 
     const sseSource = read("../sse.mjs");
     assert.ok(sseSource.includes('res.on("close", release)'));
     assert.ok(sseSource.includes('res.on("error", release)'));
+});
+
+test("command open releases or falls back when the canonical canvas instance is owned by another provider", async () => {
+    // Regression: after moving the extension from session scope to user scope, the
+    // canonical instance id can stay reserved by the previous provider, and
+    // /context-detail failed with "already owned by a different canvas".
+    const canonical = "context-detail-12345678";
+    const conflict = () => Object.assign(new Error(`Canvas instance ID "${canonical}" is already owned by a different canvas.`), { code: -32603 });
+    assert.equal(isCanvasOwnershipError(conflict()), true);
+    assert.equal(isCanvasOwnershipError(new Error("different failure")), false);
+    assert.equal(fallbackInstanceId(canonical), `${canonical}-alt`);
+    assert.ok(extensionSource.includes("openContextDetailCanvas"));
+    assert.ok(extensionSource.includes("fallbackInstanceId(canonical)"));
+
+    // Normal path: canonical id opens on the first attempt; close is never called.
+    const calls = [];
+    const working = {
+        async open(request) {
+            calls.push(["open", request.instanceId]);
+            return { ...request, extensionId: "user:context-detail", url: "http://127.0.0.1:1/?token=x" };
+        }
+    };
+    const plain = await openContextDetailCanvas({ canvas: working, canvasId: "context-detail", instanceId: canonical, input: { source: "command", args: "" } });
+    assert.deepEqual(plain.attempts, ["open"]);
+    assert.equal(plain.request.instanceId, canonical);
+    assert.equal(plain.opened.instanceId, canonical);
+    assert.deepEqual(calls, [["open", canonical]]);
+
+    // Stale reservation: close the old instance and reopen the canonical id.
+    const events = [];
+    let firstConflict = true;
+    const reopenable = {
+        async open(request) {
+            events.push(`open:${request.instanceId}`);
+            if (firstConflict && request.instanceId === canonical) {
+                firstConflict = false;
+                throw conflict();
+            }
+            return { ...request, url: "http://127.0.0.1:2/?token=y" };
+        },
+        async close(params) {
+            events.push(`close:${params.instanceId}`);
+        }
+    };
+    const reopened = await openContextDetailCanvas({
+        canvas: reopenable,
+        canvasId: "context-detail",
+        instanceId: canonical,
+        input: { source: "command", args: "" },
+        close: (params) => reopenable.close(params)
+    });
+    assert.deepEqual(reopened.attempts, ["open-conflict", "close-stale", "reopen"]);
+    assert.equal(reopened.opened.instanceId, canonical);
+    assert.deepEqual(events, [`open:${canonical}`, `close:${canonical}`, `open:${canonical}`]);
+
+    // Reservation survives close: fall back to a deterministic alternate id.
+    const fallbackEvents = [];
+    const stuck = {
+        async open(request) {
+            fallbackEvents.push(`open:${request.instanceId}`);
+            if (request.instanceId === canonical) throw conflict();
+            return { ...request, url: "http://127.0.0.1:3/?token=z" };
+        },
+        async close(params) {
+            fallbackEvents.push(`close:${params.instanceId}`);
+        }
+    };
+    const fallback = await openContextDetailCanvas({
+        canvas: stuck,
+        canvasId: "context-detail",
+        instanceId: canonical,
+        input: { source: "command", args: "" },
+        close: (params) => stuck.close(params)
+    });
+    assert.deepEqual(fallback.attempts, ["open-conflict", "close-stale", "fallback"]);
+    assert.equal(fallback.request.instanceId, `${canonical}-alt`);
+    assert.equal(fallback.opened.instanceId, `${canonical}-alt`);
+    assert.deepEqual(fallbackEvents, [`open:${canonical}`, `close:${canonical}`, `open:${canonical}`, `open:${canonical}-alt`]);
+
+    // Without a close helper the fallback still works; unrelated errors propagate untouched.
+    const noClose = await openContextDetailCanvas({
+        canvas: stuck,
+        canvasId: "context-detail",
+        instanceId: canonical,
+        input: { source: "command", args: "" }
+    });
+    assert.deepEqual(noClose.attempts, ["open-conflict", "fallback"]);
+    assert.equal(noClose.opened.instanceId, `${canonical}-alt`);
+
+    let unrelatedCalls = 0;
+    const broken = {
+        async open() {
+            unrelatedCalls += 1;
+            throw new Error("transport closed");
+        },
+        async close() {
+            unrelatedCalls += 1;
+        }
+    };
+    await assert.rejects(
+        openContextDetailCanvas({ canvas: broken, canvasId: "context-detail", instanceId: canonical, input: {}, close: () => broken.close() }),
+        /transport closed/
+    );
+    assert.equal(unrelatedCalls, 1);
 });
 
 test("collector marks only live view events as viewRefreshed so SSE broadcasts cannot storm", () => {

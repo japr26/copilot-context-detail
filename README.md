@@ -44,6 +44,8 @@ Leer en [español](README.es.md).
 
 The repository root **is** the extension folder (`extension.mjs`, `extension.json`, renderer assets and tests).
 
+> **Scope matters.** Session-scoped installs (`session-state/<sessionId>/extensions/`) are only loaded by the session that owns them, so the canvas and `/context-detail` do not appear in other sessions. Install at **user** or **project** scope to use it in every session. No app restart is required: reload extensions and run `/context-detail`. If the extension is moved from session scope to user scope in the same app run, the command releases the previous instance (or falls back to a deterministic `-alt` instance id) automatically.
+
 ### User scope (recommended)
 
 ```powershell
@@ -108,6 +110,7 @@ Preferences are stored as `{ "base": "window", "history": true, "lang": "es" }` 
 | `extension.mjs` | Loopback HTTP server, auth/security guards, SSE, preferences, command and canvas action handlers, evidence persistence. |
 | `http-guard.mjs` | Pure security helpers: route table, token comparison, preference/query validation, Host/Origin/body/SSE guards. |
 | `sse.mjs` | SSE client lifecycle: keep-alive heartbeat while the response is open, release on `res` `close`/`error` (never on request `close`), idempotent cleanup. |
+| `command-open.mjs` | Resilient `/context-detail` open: recovers the canonical instance id if a previous provider still holds it (close + reopen) and falls back to `<canonical>-alt` otherwise. |
 | `collector.mjs` | Read-only collector: 21 local RPC probes in parallel with timeouts, incremental `events.jsonl` history, live event facts, snapshot builder and debounced auto-refresh. |
 | `history.mjs` | Pure incremental read-only adapter over `events.jsonl` (whitelist, partial-line carry, rotation/truncation reset, oversized-line guard). |
 | `model.mjs` | Pure presentation model: bases, families/rows, MCP row, `detailBarSegments`, tools breakdown, heaviest roles, usage/cache, `computeThroughput` (`tk/s`), history normalization, reconciliation, i18n hook. |
@@ -115,7 +118,7 @@ Preferences are stored as `{ "base": "window", "history": true, "lang": "es" }` 
 | `sanitize.mjs` | Shape/value sanitization, secret/URL-token redaction, live event fact whitelist and `safeSessionId`. |
 | `renderer.html`, `renderer.css`, `renderer.js` | Dependency-free canvas UI built with `textContent` and SVG; responsive 300–500 px; SSE; toggles; tk/s metrics. |
 | `fixtures/phase0-real.json` | Sanitized fixture (demo paths only) used by the tests. |
-| `tests/*.test.mjs` | 59 unit tests covering model, history, i18n, breakdown, throughput, hardening and SSE lifecycle/broadcast policy. |
+| `tests/*.test.mjs` | 60 unit tests covering model, history, i18n, breakdown, throughput, hardening, SSE lifecycle/broadcast policy and command-open recovery. |
 
 ## Testing
 
@@ -123,7 +126,7 @@ Preferences are stored as `{ "base": "window", "history": true, "lang": "es" }` 
 node --test tests/model.test.mjs tests/history.test.mjs tests/i18n.test.mjs tests/breakdown.test.mjs tests/throughput.test.mjs tests/hardening.test.mjs
 ```
 
-**59/59 tests pass** (Node 24). CI runs the same command on every push and pull request (`.github/workflows/ci.yml`).
+**60/60 tests pass** (Node 24). CI runs the same command on every push and pull request (`.github/workflows/ci.yml`).
 
 ## Known limitations
 

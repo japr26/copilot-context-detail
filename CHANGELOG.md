@@ -2,6 +2,17 @@
 
 All notable changes to **copilot-context-detail** are documented here. Versions follow semantic versioning.
 
+## [3.0.3] — 2026-12-22
+
+### Fixed
+
+- **`/context-detail` failed after moving the extension from session scope to user/project scope.** The canonical instance id (`context-detail-<first 8 chars of the session id>`) could still be reserved by the previous provider, so opening returned `Canvas instance ID "…" is already owned by a different canvas` while the canvas was not listed. New `command-open.mjs` detects that ownership error, closes the stale instance and retries the canonical id; if the reservation survives, it falls back to the deterministic `<canonical>-alt` id. `command_check` now accepts both ids.
+- **Scope documentation.** README (English/Spanish) now explains that session-scoped installs are only visible in the owning session; install at user or project scope to use the canvas in every session.
+
+### Tests
+
+- 60 tests (added recovery test: first-attempt open, close + reopen canonical, fallback id, no-close path and propagation of unrelated errors).
+
 ## [3.0.2] — 2026-12-22
 
 ### Fixed
