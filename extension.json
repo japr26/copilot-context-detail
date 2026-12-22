@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "initialization": "module",
+  "commands": [
+    {
+      "name": "context-detail",
+      "description": "Abre o enfoca el panel Context detail de esta sesión."
+    }
+  ],
+  "canvases": [
+    {
+      "id": "context-detail",
+      "displayName": "Context detail",
+      "description": "Panel de contexto bilingüe (ES/EN) de solo lectura: ventana actual y última llamada, familias y desglose, herramientas y MCP, skills, instrucciones, uso y caché, tokens por segundo (tk/s), histórico de peticiones y compactaciones.",
+      "actions": [
+        {
+          "name": "refresh",
+          "description": "Vuelve a consultar las APIs locales de solo lectura y el histórico events.jsonl, y devuelve el resumen compacto de la vista actual (incluye tk/s)."
+        },
+        {
+          "name": "snapshot",
+          "description": "Devuelve el último resumen compacto de la vista actual sin consultar de nuevo el runtime; el snapshot completo está en evidenceDir."
+        },
+        {
+          "name": "export",
+          "description": "Persiste el snapshot saneado en el workspace de la sesión y devuelve la ruta."
+        },
+        {
+          "name": "command_check",
+          "description": "Comprueba que el comando /context-detail está registrado, lo invoca para abrir o enfocar el canvas y verifica la instancia abierta."
+        },
+        {
+          "name": "set_base",
+          "description": "Cambia la base activa (window = Ventana actual, provider = Última llamada), la guarda en preferences.json y devuelve el resumen compacto.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "base": {
+                "type": "string",
+                "enum": ["window", "provider"],
+                "description": "Base de medición activa."
+              }
+            },
+            "required": ["base"]
+          }
+        },
+        {
+          "name": "set_history",
+          "description": "Activa o desactiva la lectura de solo lectura del histórico local events.jsonl, lo guarda en preferences.json y devuelve el resumen compacto.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean",
+                "description": "true para leer events.jsonl en solo lectura; false para desactivarlo."
+              }
+            },
+            "required": ["enabled"]
+          }
+        },
+        {
+          "name": "set_lang",
+          "description": "Cambia el idioma de la interfaz y de las etiquetas/notas del modelo (es = español, en = English), lo guarda en preferences.json y devuelve el resumen compacto.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "lang": {
+                "type": "string",
+                "enum": ["es", "en"],
+                "description": "Idioma activo: es (español) o en (English)."
+              }
+            },
+            "required": ["lang"]
+          }
+        }
+      ]
+    }
+  ]
+}

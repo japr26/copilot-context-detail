@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }} tests
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Run unit tests
+        run: >-
+          node --test
+          tests/model.test.mjs
+          tests/history.test.mjs
+          tests/i18n.test.mjs
+          tests/breakdown.test.mjs
+          tests/throughput.test.mjs
+          tests/hardening.test.mjs
+
+      - name: Validate manifest JSON files
+        run: |
+          node -e "JSON.parse(require('node:fs').readFileSync('extension.json','utf8')); JSON.parse(require('node:fs').readFileSync('copilot-extension.json','utf8')); JSON.parse(require('node:fs').readFileSync('fixtures/phase0-real.json','utf8')); console.log('manifests ok')"

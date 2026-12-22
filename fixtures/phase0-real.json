@@ -1,0 +1,2899 @@
+{
+  "note": "Fixture derived from full-sanitized phase0-evidence snapshot; evidence fields only, no prompts/messages or access tokens.",
+  "capturedAt": "2026-12-22T14:10:36.840Z",
+  "sessionId": "00000000-0000-4000-8000-000000000000",
+  "attribution": {
+    "totalTokens": 455916,
+    "modelId": "ead457d1-1ab9-4ce6-9ef1-b8fcd362a124/deepseek/deepseek-v4.1-flash",
+    "modelSource": "selected",
+    "promptTokenLimit": 1000000,
+    "limit": 1000000,
+    "bufferTokens": 50000,
+    "compactionThreshold": 800000,
+    "categories": {
+      "systemPrompt": 14538,
+      "customInstructions": 0,
+      "systemTools": 26678,
+      "mcpTools": 306,
+      "messages": 414394,
+      "freeSpace": 494084,
+      "buffer": 50000
+    },
+    "entries": [
+      {
+        "kind": "skill",
+        "id": "skill:create-canvas",
+        "label": "create-canvas",
+        "tokens": 7248
+      },
+      {
+        "kind": "tool",
+        "id": "tool:rename_session",
+        "label": "rename_session",
+        "tokens": 42
+      },
+      {
+        "kind": "tool",
+        "id": "tool:powershell",
+        "label": "powershell",
+        "tokens": 80773
+      },
+      {
+        "kind": "tool",
+        "id": "tool:view",
+        "label": "view",
+        "tokens": 58947
+      },
+      {
+        "kind": "tool",
+        "id": "tool:grep",
+        "label": "grep",
+        "tokens": 684
+      },
+      {
+        "kind": "tool",
+        "id": "tool:web_fetch",
+        "label": "web_fetch",
+        "tokens": 14142
+      },
+      {
+        "kind": "tool",
+        "id": "tool:skill",
+        "label": "skill",
+        "tokens": 45
+      },
+      {
+        "kind": "tool",
+        "id": "tool:tool_search_tool",
+        "label": "tool_search_tool",
+        "tokens": 619
+      },
+      {
+        "kind": "tool",
+        "id": "tool:extensions_manage",
+        "label": "extensions_manage",
+        "tokens": 988
+      },
+      {
+        "kind": "tool",
+        "id": "tool:task_complete",
+        "label": "task_complete",
+        "tokens": 295
+      },
+      {
+        "kind": "tool",
+        "id": "tool:create",
+        "label": "create",
+        "tokens": 944
+      },
+      {
+        "kind": "tool",
+        "id": "tool:edit",
+        "label": "edit",
+        "tokens": 3866
+      },
+      {
+        "kind": "tool",
+        "id": "tool:extensions_reload",
+        "label": "extensions_reload",
+        "tokens": 755
+      },
+      {
+        "kind": "tool",
+        "id": "tool:list_canvas_capabilities",
+        "label": "list_canvas_capabilities",
+        "tokens": 249
+      },
+      {
+        "kind": "tool",
+        "id": "tool:open_canvas",
+        "label": "open_canvas",
+        "tokens": 932
+      },
+      {
+        "kind": "tool",
+        "id": "tool:invoke_canvas_action",
+        "label": "invoke_canvas_action",
+        "tokens": 18768
+      },
+      {
+        "kind": "tool",
+        "id": "tool:stop_powershell",
+        "label": "stop_powershell",
+        "tokens": 42
+      },
+      {
+        "kind": "tool",
+        "id": "tool:publish_chat_update",
+        "label": "publish_chat_update",
+        "tokens": 1231
+      },
+      {
+        "kind": "system",
+        "id": "systemPrompt",
+        "label": "System prompt",
+        "tokens": 14538
+      },
+      {
+        "kind": "system",
+        "id": "toolDefinitions",
+        "label": "Tool definitions",
+        "tokens": 26984
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:powershell",
+        "label": "powershell",
+        "tokens": 748,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:read_powershell",
+        "label": "read_powershell",
+        "tokens": 233,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:stop_powershell",
+        "label": "stop_powershell",
+        "tokens": 110,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:list_powershell",
+        "label": "list_powershell",
+        "tokens": 95,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:view",
+        "label": "view",
+        "tokens": 200,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:create",
+        "label": "create",
+        "tokens": 129,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:edit",
+        "label": "edit",
+        "tokens": 219,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:web_fetch",
+        "label": "web_fetch",
+        "tokens": 167,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:search_code_subagent",
+        "label": "search_code_subagent",
+        "tokens": 151,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:skill",
+        "label": "skill",
+        "tokens": 229,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:ask_user",
+        "label": "ask_user",
+        "tokens": 1251,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:list_canvas_capabilities",
+        "label": "list_canvas_capabilities",
+        "tokens": 149,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:open_canvas",
+        "label": "open_canvas",
+        "tokens": 291,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:invoke_canvas_action",
+        "label": "invoke_canvas_action",
+        "tokens": 181,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:run_dynamic_workflow",
+        "label": "run_dynamic_workflow",
+        "tokens": 769,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:dynamic_workflows_manage",
+        "label": "dynamic_workflows_manage",
+        "tokens": 778,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:sql",
+        "label": "sql",
+        "tokens": 157,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:session_store_sql",
+        "label": "session_store_sql",
+        "tokens": 1651,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:task_complete",
+        "label": "task_complete",
+        "tokens": 129,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:read_agent",
+        "label": "read_agent",
+        "tokens": 290,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:list_agents",
+        "label": "list_agents",
+        "tokens": 275,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:write_agent",
+        "label": "write_agent",
+        "tokens": 457,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:grep",
+        "label": "grep",
+        "tokens": 355,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:glob",
+        "label": "glob",
+        "tokens": 128,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:task",
+        "label": "task",
+        "tokens": 626,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:open_powerpoint_canvas",
+        "label": "open_powerpoint_canvas",
+        "tokens": 203,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:rename_session",
+        "label": "rename_session",
+        "tokens": 180,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:read_github_image",
+        "label": "read_github_image",
+        "tokens": 260,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:reply_to_comment",
+        "label": "reply_to_comment",
+        "tokens": 313,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:reply_to_review_thread",
+        "label": "reply_to_review_thread",
+        "tokens": 349,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:reply_and_resolve_review_thread",
+        "label": "reply_and_resolve_review_thread",
+        "tokens": 415,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:get_changes_overview",
+        "label": "get_changes_overview",
+        "tokens": 380,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:create_session",
+        "label": "create_session",
+        "tokens": 2369,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:open_pr_session",
+        "label": "open_pr_session",
+        "tokens": 1074,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:open_issue_session",
+        "label": "open_issue_session",
+        "tokens": 1203,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:list_repositories",
+        "label": "list_repositories",
+        "tokens": 157,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:add_repository",
+        "label": "add_repository",
+        "tokens": 275,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:list_sessions_and_chats",
+        "label": "list_sessions_and_chats",
+        "tokens": 121,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:get_sessions_status",
+        "label": "get_sessions_status",
+        "tokens": 368,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:get_session",
+        "label": "get_session",
+        "tokens": 218,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:send_session_message",
+        "label": "send_session_message",
+        "tokens": 459,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:respond_to_session_plan_v2",
+        "label": "respond_to_session_plan_v2",
+        "tokens": 275,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:answer_session_input",
+        "label": "answer_session_input",
+        "tokens": 569,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:relay_session_input",
+        "label": "relay_session_input",
+        "tokens": 337,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:navigate_to",
+        "label": "navigate_to",
+        "tokens": 70,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:navigate_to_github_item",
+        "label": "navigate_to_github_item",
+        "tokens": 191,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:navigate_to_my_work",
+        "label": "navigate_to_my_work",
+        "tokens": 444,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:list_workflows",
+        "label": "list_workflows",
+        "tokens": 85,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:save_workflow",
+        "label": "save_workflow",
+        "tokens": 1193,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:run_workflow",
+        "label": "run_workflow",
+        "tokens": 66,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:publish_chat_update",
+        "label": "publish_chat_update",
+        "tokens": 1397,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:get_session_automation",
+        "label": "get_session_automation",
+        "tokens": 167,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:save_session_automation",
+        "label": "save_session_automation",
+        "tokens": 1443,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:fork_session",
+        "label": "fork_session",
+        "tokens": 122,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:archive_session",
+        "label": "archive_session",
+        "tokens": 199,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:list_issue_artifacts",
+        "label": "list_issue_artifacts",
+        "tokens": 88,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:get_issue_artifact",
+        "label": "get_issue_artifact",
+        "tokens": 106,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:create_issue_artifact",
+        "label": "create_issue_artifact",
+        "tokens": 638,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:tool_search_tool",
+        "label": "tool_search_tool",
+        "tokens": 188,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:extensions_manage",
+        "label": "extensions_manage",
+        "tokens": 470,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:github-mcp-server-list_copilot_spaces",
+        "label": "github-mcp-server-list_copilot_spaces",
+        "tokens": 56,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:extensions_reload",
+        "label": "extensions_reload",
+        "tokens": 64,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:manage_agent_merge",
+        "label": "manage_agent_merge",
+        "tokens": 442,
+        "parentId": "toolDefinitions"
+      },
+      {
+        "kind": "toolDefinition",
+        "id": "toolDefinition:browser-use-manage_tab",
+        "label": "browser-use-manage_tab",
+        "tokens": 259,
+        "parentId": "toolDefinitions"
+      }
+    ],
+    "compactions": {
+      "count": 0
+    }
+  },
+  "contextInfo": {
+    "modelName": "ead457d1-1ab9-4ce6-9ef1-b8fcd362a124/deepseek/deepseek-v4.1-flash",
+    "systemTokens": 14538,
+    "customInstructionsTokens": null,
+    "conversationTokens": 418423,
+    "toolDefinitionsTokens": 26984,
+    "mcpToolsTokens": 306,
+    "totalTokens": 459945,
+    "promptTokenLimit": 1000000,
+    "compactionThreshold": 800000,
+    "limit": 1000000,
+    "bufferTokens": 50000
+  },
+  "usageMetrics": {
+    "totalPremiumRequestCost": 0,
+    "totalUserRequests": 2,
+    "totalNanoAiu": 0,
+    "aiCreditsStatus": "unavailable",
+    "totalApiDurationMs": 3869243,
+    "sessionStartTime": "2026-12-22T12:52:07.234Z",
+    "codeChanges": {
+      "linesAdded": 3509,
+      "linesRemoved": 56,
+      "filesModifiedCount": 0,
+      "filesModified": [
+        "C:\\Users\\demo\\.copilot\\session-state\\00000000-0000-4000-8000-000000000000\\extensions\\context-detail\\sanitize.mjs",
+        "C:\\Users\\demo\\.copilot\\session-state\\00000000-0000-4000-8000-000000000000\\extensions\\context-detail\\extension.json",
+        "C:\\Users\\demo\\.copilot\\session-state\\00000000-0000-4000-8000-000000000000\\extensions\\context-detail\\collector.mjs",
+        "C:\\Users\\demo\\.copilot\\session-state\\00000000-0000-4000-8000-000000000000\\extensions\\context-detail\\extension.mjs",
+        "C:\\Users\\demo\\.copilot\\session-state\\00000000-0000-4000-8000-000000000000\\extensions\\context-detail\\renderer.html",
+        "C:\\Users\\demo\\.copilot\\session-state\\00000000-0000-4000-8000-000000000000\\extensions\\context-detail\\renderer.css",
+        "C:\\Users\\demo\\.copilot\\session-state\\00000000-0000-4000-8000-000000000000\\extensions\\context-detail\\renderer.js",
+        "C:\\Users\\demo\\.copilot\\session-state\\00000000-0000-4000-8000-000000000000\\files\\phase0-report.md",
+        "C:\\Users\\demo\\.copilot\\session-state\\00000000-0000-4000-8000-000000000000\\files\\context-detail\\README.md"
+      ]
+    },
+    "modelMetrics": {
+      "deepseek/deepseek-v4.1-flash": {
+        "requests": {
+          "count": 146,
+          "cost": 0
+        },
+        "usage": {
+          "inputTokens": 40235253,
+          "outputTokens": 243171,
+          "cacheReadTokens": 39389184,
+          "cacheWriteTokens": 0,
+          "reasoningTokens": 128436
+        },
+        "totalNanoAiu": 0,
+        "aiCreditsStatus": "unavailable"
+      }
+    },
+    "agentMetrics": {
+      "main": {
+        "totalApiDurationMs": 3869243,
+        "totalNanoAiu": 0,
+        "modelMetrics": {
+          "deepseek/deepseek-v4.1-flash": {
+            "requests": {
+              "count": 146,
+              "cost": 0
+            },
+            "usage": {
+              "inputTokens": 40235253,
+              "outputTokens": 243171,
+              "cacheReadTokens": 39389184,
+              "cacheWriteTokens": 0,
+              "reasoningTokens": 128436
+            },
+            "totalNanoAiu": 0
+          }
+        }
+      }
+    },
+    "providerModelMetrics": [
+      {
+        "provider": null,
+        "modelId": "deepseek/deepseek-v4.1-flash",
+        "metrics": {
+          "requests": {
+            "count": 146,
+            "cost": 0
+          },
+          "usage": {
+            "inputTokens": 40235253,
+            "outputTokens": 243171,
+            "cacheReadTokens": 39389184,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 128436
+          },
+          "totalNanoAiu": 0,
+          "aiCreditsStatus": "unavailable"
+        },
+        "modelDisplayName": "ead457d1-1ab9-4ce6-9ef1-b8fcd362a124/deepseek/deepseek-v4.1-flash"
+      }
+    ],
+    "currentModel": "deepseek/deepseek-v4.1-flash",
+    "lastCallInputTokens": 445428,
+    "lastCallOutputTokens": 14445
+  },
+  "toolsCatalog": [
+    {
+      "name": "powershell",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 898,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 6,
+      "requiredCount": 2
+    },
+    {
+      "name": "read_powershell",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 649,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 2,
+      "requiredCount": 2
+    },
+    {
+      "name": "stop_powershell",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 251,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 1,
+      "requiredCount": 1
+    },
+    {
+      "name": "list_powershell",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 272,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 0,
+      "requiredCount": 0
+    },
+    {
+      "name": "view",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 263,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 3,
+      "requiredCount": 1
+    },
+    {
+      "name": "create",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 231,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 2,
+      "requiredCount": 2
+    },
+    {
+      "name": "edit",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 511,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 3,
+      "requiredCount": 1
+    },
+    {
+      "name": "web_fetch",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 156,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 4,
+      "requiredCount": 1
+    },
+    {
+      "name": "search_code_subagent",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 138,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 3,
+      "requiredCount": 1
+    },
+    {
+      "name": "lexical_code_search",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 379,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required",
+        "additionalProperties"
+      ],
+      "paramCount": 2,
+      "requiredCount": 1
+    },
+    {
+      "name": "semantic_code_search",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 200,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 2,
+      "requiredCount": 2
+    },
+    {
+      "name": "skill",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 762,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 1,
+      "requiredCount": 1
+    },
+    {
+      "name": "ask_user",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 350,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 2,
+      "requiredCount": 2
+    },
+    {
+      "name": "list_canvas_capabilities",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 184,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 2,
+      "requiredCount": 1
+    },
+    {
+      "name": "open_canvas",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 334,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 4,
+      "requiredCount": 2
+    },
+    {
+      "name": "invoke_canvas_action",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 232,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 3,
+      "requiredCount": 2
+    },
+    {
+      "name": "run_dynamic_workflow",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 538,
+      "inputSchemaKeys": [
+        "oneOf"
+      ],
+      "paramCount": 0,
+      "requiredCount": 0
+    },
+    {
+      "name": "dynamic_workflows_manage",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 1060,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required",
+        "oneOf",
+        "additionalProperties"
+      ],
+      "paramCount": 6,
+      "requiredCount": 1
+    },
+    {
+      "name": "sql",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 223,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 2,
+      "requiredCount": 2
+    },
+    {
+      "name": "session_store_sql",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 6057,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 3,
+      "requiredCount": 2
+    },
+    {
+      "name": "task_complete",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 379,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 1,
+      "requiredCount": 1
+    },
+    {
+      "name": "read_agent",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 747,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 4,
+      "requiredCount": 1
+    },
+    {
+      "name": "list_agents",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 854,
+      "inputSchemaKeys": [
+        "type",
+        "properties"
+      ],
+      "paramCount": 2,
+      "requiredCount": 0
+    },
+    {
+      "name": "write_agent",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 956,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required",
+        "oneOf"
+      ],
+      "paramCount": 4,
+      "requiredCount": 1
+    },
+    {
+      "name": "grep",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 56,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 12,
+      "requiredCount": 1
+    },
+    {
+      "name": "glob",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 35,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 2,
+      "requiredCount": 1
+    },
+    {
+      "name": "task",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 839,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 8,
+      "requiredCount": 4
+    },
+    {
+      "name": "github-mcp-server-get_copilot_space",
+      "namespacedName": "github-mcp-server/get_copilot_space",
+      "mcpServerName": "github-mcp-server",
+      "mcpToolName": "get_copilot_space",
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 608,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 2,
+      "requiredCount": 2
+    },
+    {
+      "name": "github-mcp-server-get_file_contents",
+      "namespacedName": "github-mcp-server/get_file_contents",
+      "mcpServerName": "github-mcp-server",
+      "mcpToolName": "get_file_contents",
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 64,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 6,
+      "requiredCount": 2
+    },
+    {
+      "name": "github-mcp-server-list_copilot_spaces",
+      "namespacedName": "github-mcp-server/list_copilot_spaces",
+      "mcpServerName": "github-mcp-server",
+      "mcpToolName": "list_copilot_spaces",
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 94,
+      "inputSchemaKeys": [
+        "properties",
+        "type"
+      ],
+      "paramCount": 0,
+      "requiredCount": 0
+    },
+    {
+      "name": "github-mcp-server-search_users",
+      "namespacedName": "github-mcp-server/search_users",
+      "mcpServerName": "github-mcp-server",
+      "mcpToolName": "search_users",
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 134,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 5,
+      "requiredCount": 1
+    },
+    {
+      "name": "browser-use-list_browser",
+      "namespacedName": "browser-use/list_browser",
+      "mcpServerName": "browser-use",
+      "mcpToolName": "list_browser",
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 258,
+      "inputSchemaKeys": [
+        "$schema",
+        "properties",
+        "type"
+      ],
+      "paramCount": 0,
+      "requiredCount": 0
+    },
+    {
+      "name": "browser-use-list_tabs",
+      "namespacedName": "browser-use/list_tabs",
+      "mcpServerName": "browser-use",
+      "mcpToolName": "list_tabs",
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 359,
+      "inputSchemaKeys": [
+        "$schema",
+        "additionalProperties",
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 3,
+      "requiredCount": 1
+    },
+    {
+      "name": "browser-use-manage_tab",
+      "namespacedName": "browser-use/manage_tab",
+      "mcpServerName": "browser-use",
+      "mcpToolName": "manage_tab",
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 307,
+      "inputSchemaKeys": [
+        "$schema",
+        "additionalProperties",
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 5,
+      "requiredCount": 1
+    },
+    {
+      "name": "browser-use-manage_user_tab",
+      "namespacedName": "browser-use/manage_user_tab",
+      "mcpServerName": "browser-use",
+      "mcpToolName": "manage_user_tab",
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 343,
+      "inputSchemaKeys": [
+        "$schema",
+        "additionalProperties",
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 4,
+      "requiredCount": 1
+    },
+    {
+      "name": "browser-use-run_javascript",
+      "namespacedName": "browser-use/run_javascript",
+      "mcpServerName": "browser-use",
+      "mcpToolName": "run_javascript",
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 316,
+      "inputSchemaKeys": [
+        "$schema",
+        "additionalProperties",
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 4,
+      "requiredCount": 3
+    },
+    {
+      "name": "computer-use-exec_js",
+      "namespacedName": "computer-use/exec_js",
+      "mcpServerName": "computer-use",
+      "mcpToolName": "exec_js",
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 1429,
+      "inputSchemaKeys": [
+        "additionalProperties",
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 2,
+      "requiredCount": 1
+    },
+    {
+      "name": "computer-use-exec_js_reset",
+      "namespacedName": "computer-use/exec_js_reset",
+      "mcpServerName": "computer-use",
+      "mcpToolName": "exec_js_reset",
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 254,
+      "inputSchemaKeys": [
+        "additionalProperties",
+        "properties",
+        "type"
+      ],
+      "paramCount": 0,
+      "requiredCount": 0
+    },
+    {
+      "name": "generate_excel_workbook",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 298,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required",
+        "additionalProperties"
+      ],
+      "paramCount": 3,
+      "requiredCount": 2
+    },
+    {
+      "name": "edit_excel_workbook",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 247,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required",
+        "additionalProperties"
+      ],
+      "paramCount": 4,
+      "requiredCount": 3
+    },
+    {
+      "name": "upload_excel_workbook",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 712,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required",
+        "additionalProperties"
+      ],
+      "paramCount": 2,
+      "requiredCount": 1
+    },
+    {
+      "name": "cancel_excel_workbook",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 109,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "additionalProperties"
+      ],
+      "paramCount": 0,
+      "requiredCount": 0
+    },
+    {
+      "name": "open_excel_canvas",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 88,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required",
+        "additionalProperties"
+      ],
+      "paramCount": 4,
+      "requiredCount": 1
+    },
+    {
+      "name": "powerpoint_account_status",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 98,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "additionalProperties"
+      ],
+      "paramCount": 0,
+      "requiredCount": 0
+    },
+    {
+      "name": "generate_powerpoint_presentation",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 527,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required",
+        "additionalProperties"
+      ],
+      "paramCount": 1,
+      "requiredCount": 1
+    },
+    {
+      "name": "edit_powerpoint_presentation",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 443,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required",
+        "additionalProperties"
+      ],
+      "paramCount": 2,
+      "requiredCount": 2
+    },
+    {
+      "name": "resume_powerpoint_operation",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 329,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required",
+        "additionalProperties"
+      ],
+      "paramCount": 1,
+      "requiredCount": 1
+    },
+    {
+      "name": "cancel_powerpoint_operation",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 274,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "additionalProperties"
+      ],
+      "paramCount": 0,
+      "requiredCount": 0
+    },
+    {
+      "name": "upload_powerpoint_presentation",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 559,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required",
+        "additionalProperties"
+      ],
+      "paramCount": 2,
+      "requiredCount": 1
+    },
+    {
+      "name": "open_powerpoint_canvas",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 97,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required",
+        "additionalProperties"
+      ],
+      "paramCount": 4,
+      "requiredCount": 1
+    },
+    {
+      "name": "upload_word_document",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 669,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required",
+        "additionalProperties"
+      ],
+      "paramCount": 2,
+      "requiredCount": 1
+    },
+    {
+      "name": "generate_word_document",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 207,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required",
+        "additionalProperties"
+      ],
+      "paramCount": 2,
+      "requiredCount": 1
+    },
+    {
+      "name": "edit_word_document",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 277,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required",
+        "additionalProperties"
+      ],
+      "paramCount": 3,
+      "requiredCount": 2
+    },
+    {
+      "name": "open_word_canvas",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 87,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required",
+        "additionalProperties"
+      ],
+      "paramCount": 4,
+      "requiredCount": 1
+    },
+    {
+      "name": "extensions_reload",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 193,
+      "inputSchemaKeys": [
+        "type",
+        "properties"
+      ],
+      "paramCount": 0,
+      "requiredCount": 0
+    },
+    {
+      "name": "extensions_manage",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 936,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 5,
+      "requiredCount": 1
+    },
+    {
+      "name": "rename_session",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 396,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 2,
+      "requiredCount": 1
+    },
+    {
+      "name": "read_github_image",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 815,
+      "inputSchemaKeys": [
+        "additionalProperties",
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 2,
+      "requiredCount": 2
+    },
+    {
+      "name": "reply_to_comment",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 68,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 8,
+      "requiredCount": 2
+    },
+    {
+      "name": "list_comment_threads",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 484,
+      "inputSchemaKeys": [
+        "properties",
+        "type"
+      ],
+      "paramCount": 2,
+      "requiredCount": 0
+    },
+    {
+      "name": "reply_to_review_thread",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 594,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 5,
+      "requiredCount": 3
+    },
+    {
+      "name": "reply_and_resolve_review_thread",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 826,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 5,
+      "requiredCount": 3
+    },
+    {
+      "name": "get_changes_overview",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 571,
+      "inputSchemaKeys": [
+        "properties",
+        "type"
+      ],
+      "paramCount": 7,
+      "requiredCount": 0
+    },
+    {
+      "name": "read_workspace_file_draft_conflict",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 425,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 2,
+      "requiredCount": 2
+    },
+    {
+      "name": "complete_workspace_file_draft_resolution",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 404,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 3,
+      "requiredCount": 2
+    },
+    {
+      "name": "create_session",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 576,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 12,
+      "requiredCount": 0
+    },
+    {
+      "name": "open_pr_session",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 446,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 7,
+      "requiredCount": 2
+    },
+    {
+      "name": "open_issue_session",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 539,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 8,
+      "requiredCount": 2
+    },
+    {
+      "name": "list_repositories",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 645,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 0,
+      "requiredCount": 0
+    },
+    {
+      "name": "add_repository",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 821,
+      "inputSchemaKeys": [
+        "properties",
+        "type"
+      ],
+      "paramCount": 3,
+      "requiredCount": 0
+    },
+    {
+      "name": "list_sessions_and_chats",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 382,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 0,
+      "requiredCount": 0
+    },
+    {
+      "name": "get_sessions_status",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 1641,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 0,
+      "requiredCount": 0
+    },
+    {
+      "name": "get_app_info",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 531,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 0,
+      "requiredCount": 0
+    },
+    {
+      "name": "get_session",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 790,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 1,
+      "requiredCount": 1
+    },
+    {
+      "name": "send_session_message",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 421,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 6,
+      "requiredCount": 2
+    },
+    {
+      "name": "respond_to_session_plan_v2",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 347,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 5,
+      "requiredCount": 3
+    },
+    {
+      "name": "answer_session_input",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 1243,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 4,
+      "requiredCount": 2
+    },
+    {
+      "name": "relay_session_input",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 1068,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 3,
+      "requiredCount": 2
+    },
+    {
+      "name": "navigate_to",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 75,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 1,
+      "requiredCount": 1
+    },
+    {
+      "name": "navigate_to_github_item",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 417,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 3,
+      "requiredCount": 3
+    },
+    {
+      "name": "navigate_to_my_work",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 1326,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 3,
+      "requiredCount": 1
+    },
+    {
+      "name": "delete_item",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 319,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 1,
+      "requiredCount": 1
+    },
+    {
+      "name": "list_workflows",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 122,
+      "inputSchemaKeys": [
+        "properties",
+        "type"
+      ],
+      "paramCount": 2,
+      "requiredCount": 0
+    },
+    {
+      "name": "save_workflow",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 254,
+      "inputSchemaKeys": [
+        "$defs",
+        "properties",
+        "type"
+      ],
+      "paramCount": 30,
+      "requiredCount": 0
+    },
+    {
+      "name": "run_workflow",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 66,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 1,
+      "requiredCount": 1
+    },
+    {
+      "name": "render_widget",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 1053,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 6,
+      "requiredCount": 2
+    },
+    {
+      "name": "publish_chat_update",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 1698,
+      "inputSchemaKeys": [
+        "$defs",
+        "additionalProperties",
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 3,
+      "requiredCount": 2
+    },
+    {
+      "name": "discover_widgets",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 179,
+      "inputSchemaKeys": [
+        "type"
+      ],
+      "paramCount": 0,
+      "requiredCount": 0
+    },
+    {
+      "name": "clear_widget",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 220,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 2,
+      "requiredCount": 1
+    },
+    {
+      "name": "get_widget",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 911,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 1,
+      "requiredCount": 1
+    },
+    {
+      "name": "get_session_automation",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 475,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 2,
+      "requiredCount": 0
+    },
+    {
+      "name": "save_session_automation",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 1390,
+      "inputSchemaKeys": [
+        "else",
+        "if",
+        "properties",
+        "required",
+        "then",
+        "type"
+      ],
+      "paramCount": 15,
+      "requiredCount": 0
+    },
+    {
+      "name": "fork_session",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 277,
+      "inputSchemaKeys": [
+        "properties",
+        "type"
+      ],
+      "paramCount": 1,
+      "requiredCount": 0
+    },
+    {
+      "name": "archive_session",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 783,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 1,
+      "requiredCount": 1
+    },
+    {
+      "name": "query_library",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 199,
+      "inputSchemaKeys": [
+        "additionalProperties",
+        "properties",
+        "type"
+      ],
+      "paramCount": 5,
+      "requiredCount": 0
+    },
+    {
+      "name": "add_to_library",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 181,
+      "inputSchemaKeys": [
+        "additionalProperties",
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 7,
+      "requiredCount": 1
+    },
+    {
+      "name": "search_gdrive",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 137,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 2,
+      "requiredCount": 1
+    },
+    {
+      "name": "list_issue_artifacts",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 295,
+      "inputSchemaKeys": [
+        "properties",
+        "type"
+      ],
+      "paramCount": 0,
+      "requiredCount": 0
+    },
+    {
+      "name": "get_issue_artifact",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 223,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 1,
+      "requiredCount": 1
+    },
+    {
+      "name": "create_issue_artifact",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 1466,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 6,
+      "requiredCount": 1
+    },
+    {
+      "name": "update_issue_artifact",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 936,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 6,
+      "requiredCount": 1
+    },
+    {
+      "name": "delete_issue_artifact",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 649,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 4,
+      "requiredCount": 1
+    },
+    {
+      "name": "manage_agent_merge",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 1127,
+      "inputSchemaKeys": [
+        "properties",
+        "type"
+      ],
+      "paramCount": 3,
+      "requiredCount": 0
+    },
+    {
+      "name": "search_tool_catalog",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 323,
+      "inputSchemaKeys": [
+        "additionalProperties",
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 1,
+      "requiredCount": 1
+    },
+    {
+      "name": "offer_catalog_tool",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 169,
+      "inputSchemaKeys": [
+        "additionalProperties",
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 1,
+      "requiredCount": 1
+    },
+    {
+      "name": "share_extension",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 172,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 2,
+      "requiredCount": 2
+    },
+    {
+      "name": "install_extension",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": true,
+      "descriptionLength": 271,
+      "inputSchemaKeys": [
+        "properties",
+        "required",
+        "type"
+      ],
+      "paramCount": 3,
+      "requiredCount": 1
+    },
+    {
+      "name": "tool_search_tool",
+      "namespacedName": null,
+      "mcpServerName": null,
+      "mcpToolName": null,
+      "mcpServerDisplayName": null,
+      "deferLoading": false,
+      "descriptionLength": 395,
+      "inputSchemaKeys": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "paramCount": 2,
+      "requiredCount": 1
+    }
+  ],
+  "skillsCatalog": [
+    {
+      "name": "activate",
+      "commandName": "browser-use:activate",
+      "description": "Activate Copilot Browser in the current session, upgrade or repair its registration, and verify browser availability.",
+      "source": "plugin",
+      "userInvocable": true,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Local\\copilot-sdk\\cli\\1.0.126-4\\plugins\\browser-use\\skills\\activate\\SKILL.md",
+      "pluginName": "browser-use",
+      "pluginId": "builtin:browser-use"
+    },
+    {
+      "name": "browser-use",
+      "commandName": "browser-use",
+      "description": "Use when a task needs interacting with a live Chrome or Microsoft Edge page through GitHub Copilot Browser, including Agent Tabs, claimed User Tabs, run_javascr…[len=212]",
+      "source": "plugin",
+      "userInvocable": true,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Local\\copilot-sdk\\cli\\1.0.126-4\\plugins\\browser-use\\skills\\browser-use\\SKILL.md",
+      "pluginName": "browser-use",
+      "pluginId": "builtin:browser-use"
+    },
+    {
+      "name": "create-document",
+      "commandName": "word-agent:create-document",
+      "description": "Create a new Word document with the native Word tool and open it in the Word canvas.",
+      "source": "plugin",
+      "userInvocable": true,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Local\\Programs\\GitHub Copilot\\plugins\\word-agent\\skills\\create-document\\SKILL.md",
+      "pluginName": "word-agent",
+      "pluginId": "builtin:word-agent"
+    },
+    {
+      "name": "create-presentation",
+      "commandName": "powerpoint-agent:create-presentation",
+      "description": "Create a new PowerPoint presentation from a prompt with native PowerPoint tools and open the result in the PowerPoint canvas. Use when the user asks for a new d…[len=235]",
+      "source": "plugin",
+      "userInvocable": true,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Local\\Programs\\GitHub Copilot\\plugins\\powerpoint-agent\\skills\\create-presentation\\SKILL.md",
+      "pluginName": "powerpoint-agent",
+      "pluginId": "builtin:powerpoint-agent"
+    },
+    {
+      "name": "create-workbook",
+      "commandName": "excel-agent:create-workbook",
+      "description": "Create a new Excel workbook with native Excel tools and open it directly in the Excel side-by-side canvas. Use when the user asks for a new spreadsheet or workb…[len=164]",
+      "source": "plugin",
+      "userInvocable": true,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Local\\Programs\\GitHub Copilot\\plugins\\excel-agent\\skills\\create-workbook\\SKILL.md",
+      "pluginName": "excel-agent",
+      "pluginId": "builtin:excel-agent"
+    },
+    {
+      "name": "deactivate",
+      "commandName": "browser-use:deactivate",
+      "description": "Remove Browser registration and setup.",
+      "source": "plugin",
+      "userInvocable": true,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Local\\copilot-sdk\\cli\\1.0.126-4\\plugins\\browser-use\\skills\\deactivate\\SKILL.md",
+      "pluginName": "browser-use",
+      "pluginId": "builtin:browser-use"
+    },
+    {
+      "name": "doctor",
+      "commandName": "browser-use:doctor",
+      "description": "Diagnose Copilot Browser installation, setup, or connectivity problems without changing state.",
+      "source": "plugin",
+      "userInvocable": true,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Local\\copilot-sdk\\cli\\1.0.126-4\\plugins\\browser-use\\skills\\doctor\\SKILL.md",
+      "pluginName": "browser-use",
+      "pluginId": "builtin:browser-use"
+    },
+    {
+      "name": "edit-document",
+      "commandName": "word-agent:edit-document",
+      "description": "Edit an existing Word document with the native Word tool and open it in the Word canvas. Use for SharePoint, OneDrive, or local .docx documents.",
+      "source": "plugin",
+      "userInvocable": true,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Local\\Programs\\GitHub Copilot\\plugins\\word-agent\\skills\\edit-document\\SKILL.md",
+      "pluginName": "word-agent",
+      "pluginId": "builtin:word-agent"
+    },
+    {
+      "name": "edit-presentation",
+      "commandName": "powerpoint-agent:edit-presentation",
+      "description": "Edit an existing PowerPoint presentation from a prompt and a SharePoint, OneDrive, or local .pptx source, then open it in the PowerPoint canvas. Use whenever th…[len=243]",
+      "source": "plugin",
+      "userInvocable": true,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Local\\Programs\\GitHub Copilot\\plugins\\powerpoint-agent\\skills\\edit-presentation\\SKILL.md",
+      "pluginName": "powerpoint-agent",
+      "pluginId": "builtin:powerpoint-agent"
+    },
+    {
+      "name": "edit-workbook",
+      "commandName": "excel-agent:edit-workbook",
+      "description": "Edit an existing Excel workbook with native Excel tools and open the result directly in the Excel side-by-side canvas. Use for SharePoint, OneDrive, or local .x…[len=174]",
+      "source": "plugin",
+      "userInvocable": true,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Local\\Programs\\GitHub Copilot\\plugins\\excel-agent\\skills\\edit-workbook\\SKILL.md",
+      "pluginName": "excel-agent",
+      "pluginId": "builtin:excel-agent"
+    },
+    {
+      "name": "af",
+      "commandName": "af",
+      "description": "Shorthand for agentfinder. Discover installable MCP servers, tools, skills, and agents for a task by searching an ARD Agent Finder.",
+      "source": "custom",
+      "userInvocable": true,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Roaming\\com.github.githubapp\\app-skills\\af\\SKILL.md"
+    },
+    {
+      "name": "agent-merge",
+      "commandName": "agent-merge",
+      "description": "How-to reference for automated pull request lifecycle check-ins — addressing review comments, fixing CI failures, and resolving conflicts. Use when the \"agent m…[len=241]",
+      "source": "custom",
+      "userInvocable": false,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Roaming\\com.github.githubapp\\app-skills\\agent-merge\\SKILL.md"
+    },
+    {
+      "name": "agent-merge-network",
+      "commandName": "agent-merge-network",
+      "description": "Collect every network host that Agent Merge needs in this workspace when the Agent Merge network limit is on, and give the list with the propose_agent_merge_net…[len=378]",
+      "source": "custom",
+      "userInvocable": false,
+      "enabled": false,
+      "path": "C:\\Users\\demo\\AppData\\Roaming\\com.github.githubapp\\app-skills\\agent-merge-network\\SKILL.md"
+    },
+    {
+      "name": "agentfinder",
+      "commandName": "agentfinder",
+      "description": "Discover installable MCP servers, tools, skills, and agents for a task by searching an ARD Agent Finder. Use whenever the user wants to find or install a tool, …[len=360]",
+      "source": "custom",
+      "userInvocable": true,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Roaming\\com.github.githubapp\\app-skills\\agentfinder\\SKILL.md"
+    },
+    {
+      "name": "automation-creator",
+      "commandName": "automation-creator",
+      "description": "Choose and create the simplest suitable automation: app-local, standalone personal or shared cloud, or a personal or shared group of cooperating automations. Us…[len=258]",
+      "source": "custom",
+      "userInvocable": true,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Roaming\\com.github.githubapp\\app-skills\\automation-creator\\SKILL.md"
+    },
+    {
+      "name": "automation-group-creator",
+      "commandName": "automation-group-creator",
+      "description": "Help users create and manage automation groups of focused cloud Automations, with optional outcome-driven improvement using durable artifacts and updates or pro…[len=230]",
+      "source": "custom",
+      "userInvocable": true,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Roaming\\com.github.githubapp\\app-skills\\automation-group-creator\\SKILL.md"
+    },
+    {
+      "name": "connector-finder",
+      "commandName": "connector-finder",
+      "description": "Find and offer a Connector only when a missing external capability blocks the user's actual task. Use with the native search_tool_catalog and offer_catalog_tool…[len=320]",
+      "source": "custom",
+      "userInvocable": false,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Roaming\\com.github.githubapp\\app-skills\\connector-finder\\SKILL.md"
+    },
+    {
+      "name": "create-canvas",
+      "commandName": "create-canvas",
+      "description": "Author, validate, and debug canvas extensions that the agent can open in the GitHub Copilot app's side panel. Use when creating, reviewing, or troubleshooting a…[len=292]",
+      "source": "custom",
+      "userInvocable": true,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Roaming\\com.github.githubapp\\app-skills\\create-canvas\\SKILL.md"
+    },
+    {
+      "name": "every",
+      "commandName": "every",
+      "description": "Schedule or manage recurring work using the app's built-in tools.",
+      "source": "custom",
+      "userInvocable": true,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Roaming\\com.github.githubapp\\app-skills\\every\\SKILL.md",
+      "argumentHint": "[cadence] [task]"
+    },
+    {
+      "name": "impeccable",
+      "commandName": "impeccable",
+      "description": "Use when the user wants to design, redesign, shape, critique, audit, polish, clarify, distill, harden, optimize, adapt, animate, colorize, extract, or otherwise…[len=977]",
+      "source": "custom",
+      "userInvocable": true,
+      "enabled": false,
+      "path": "C:\\Users\\demo\\AppData\\Roaming\\com.github.githubapp\\app-skills\\impeccable\\SKILL.md",
+      "argumentHint": "[craft|shape · audit|critique · animate|bolder|colorize|delight|layout|overdrive|quieter|typeset · adapt|clarify|distill · harden|onboard|optimize|polish · init…[len=192]"
+    },
+    {
+      "name": "latex",
+      "commandName": "latex",
+      "description": "Use whenever writing or revising mathematical expressions in assistant responses rendered by the GitHub Copilot app. Teaches the app's supported KaTeX and Markd…[len=268]",
+      "source": "custom",
+      "userInvocable": false,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Roaming\\com.github.githubapp\\app-skills\\latex\\SKILL.md"
+    },
+    {
+      "name": "orchestrate",
+      "commandName": "orchestrate",
+      "description": "Coordinate work across multiple sessions and repositories by spawning and steering child sessions. Use for multi-repo changes, cross-repo research, breaking a l…[len=416]",
+      "source": "custom",
+      "userInvocable": true,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Roaming\\com.github.githubapp\\app-skills\\orchestrate\\SKILL.md"
+    },
+    {
+      "name": "pr-stack",
+      "commandName": "pr-stack",
+      "description": "Create, split, extend, restack, rebase, or land dependent pull requests, with one app-native child session per layer and native GitHub Stack linking.",
+      "source": "custom",
+      "userInvocable": true,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Roaming\\com.github.githubapp\\app-skills\\pr-stack\\SKILL.md"
+    },
+    {
+      "name": "regular-project-onboarding",
+      "commandName": "regular-project-onboarding",
+      "description": "Guide a regular persistent Project from its selected outcome to one useful result using only that Project's private resources.",
+      "source": "custom",
+      "userInvocable": false,
+      "enabled": false,
+      "path": "C:\\Users\\demo\\AppData\\Roaming\\com.github.githubapp\\app-skills\\regular-project-onboarding\\SKILL.md"
+    },
+    {
+      "name": "schedule",
+      "commandName": "schedule",
+      "description": "Schedule or manage recurring work using the app's built-in tools. Alias for /every.",
+      "source": "custom",
+      "userInvocable": true,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Roaming\\com.github.githubapp\\app-skills\\schedule\\SKILL.md",
+      "argumentHint": "[cadence] [task]"
+    },
+    {
+      "name": "customize-cloud-agent",
+      "commandName": "customize-cloud-agent",
+      "description": "Skill for customizing the Copilot cloud agent (formerly known as Copilot coding agent) environment, including copilot-setup-steps.yml configuration, preinstalli…[len=329]",
+      "source": "builtin",
+      "userInvocable": false,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Local\\copilot-sdk\\cli\\1.0.126-4\\builtin\\customize-cloud-agent\\SKILL.md"
+    },
+    {
+      "name": "github-pr-media",
+      "commandName": "github-pr-media",
+      "description": "Upload an image or video to GitHub's user attachments API and embed it in a pull request description or comment. Use when asked to add screenshots, diagrams, re…[len=211]",
+      "source": "builtin",
+      "userInvocable": false,
+      "enabled": true,
+      "path": "C:\\Users\\demo\\AppData\\Local\\copilot-sdk\\cli\\1.0.126-4\\builtin\\github-pr-media\\SKILL.md"
+    }
+  ],
+  "skillsInvoked": [
+    {
+      "name": "create-canvas",
+      "path": "C:\\Users\\demo\\AppData\\Roaming\\com.github.githubapp\\app-skills\\create-canvas\\SKILL.md",
+      "invokedAtTurn": 40,
+      "allowedTools": [],
+      "contentLength": 31576,
+      "argumentsLength": null
+    }
+  ],
+  "mcpServers": [
+    {
+      "name": "browser-use",
+      "displayName": "Browser Use (Preview)",
+      "status": "connected",
+      "source": "builtin",
+      "sourcePlugin": "browser-use",
+      "type": null,
+      "hasUrl": false,
+      "hasError": false,
+      "error": null,
+      "instructionsLength": null
+    },
+    {
+      "name": "computer-use",
+      "displayName": "Computer Use (Preview)",
+      "status": "connected",
+      "source": "builtin",
+      "sourcePlugin": "computer-use",
+      "type": null,
+      "hasUrl": false,
+      "hasError": false,
+      "error": null,
+      "instructionsLength": 1243
+    },
+    {
+      "name": "github-mcp-server",
+      "displayName": "GitHub MCP Server",
+      "status": "connected",
+      "source": "builtin",
+      "sourcePlugin": null,
+      "type": null,
+      "hasUrl": true,
+      "hasError": false,
+      "error": null,
+      "instructionsLength": 903
+    }
+  ],
+  "instructionSources": [],
+  "heaviestMessages": {
+    "totalTokens": 455916,
+    "messages": [
+      {
+        "id": "message-173",
+        "label": "asst: -> create",
+        "role": "assistant",
+        "tokens": 16954
+      },
+      {
+        "id": "message-402",
+        "label": "asst: -> powershell",
+        "role": "assistant",
+        "tokens": 14445
+      },
+      {
+        "id": "message-391",
+        "label": "asst: -> create (+1)",
+        "role": "assistant",
+        "tokens": 13261
+      },
+      {
+        "id": "message-163",
+        "label": "asst: -> create",
+        "role": "assistant",
+        "tokens": 11988
+      },
+      {
+        "id": "message-151",
+        "label": "asst: -> create (+1)",
+        "role": "assistant",
+        "tokens": 10349
+      },
+      {
+        "id": "message-161",
+        "label": "asst: -> create",
+        "role": "assistant",
+        "tokens": 10037
+      },
+      {
+        "id": "message-170",
+        "label": "asst: -> create (+1)",
+        "role": "assistant",
+        "tokens": 10011
+      },
+      {
+        "id": "message-159",
+        "label": "asst: -> powershell",
+        "role": "assistant",
+        "tokens": 7397
+      },
+      {
+        "id": "message-39",
+        "label": "skill: create-canvas",
+        "role": "user",
+        "tokens": 7248
+      },
+      {
+        "id": "message-271",
+        "label": "view the file at C:\\Users\\demo\\AppData\\Local\\Temp\\tool-output.txt.",
+        "role": "tool",
+        "tokens": 6771
+      },
+      {
+        "id": "message-377",
+        "label": "asst: -> invoke_canvas_action",
+        "role": "assistant",
+        "tokens": 6720
+      },
+      {
+        "id": "message-168",
+        "label": "asst: -> create",
+        "role": "assistant",
+        "tokens": 5625
+      }
+    ]
+  },
+  "currentModel": {
+    "modelId": "ead457d1-1ab9-4ce6-9ef1-b8fcd362a124/deepseek/deepseek-v4.1-flash",
+    "reasoningEffort": "high",
+    "contextTier": "default"
+  },
+  "liveUsageInfo": {
+    "at": "2026-12-22T14:10:34.554Z",
+    "currentTokens": 459945,
+    "tokenLimit": 1000000,
+    "systemTokens": 15052,
+    "toolDefinitionsTokens": 27940,
+    "conversationTokens": 416953,
+    "messagesLength": 406,
+    "isInitial": false
+  },
+  "liveAssistantUsage": {
+    "at": "2026-12-22T14:10:33.744Z",
+    "inputTokens": 445428,
+    "outputTokens": 14445,
+    "cacheReadTokens": 445184,
+    "cacheWriteTokens": 0,
+    "reasoningTokens": 13768,
+    "maxPromptTokens": 1000000,
+    "maxOutputTokens": 384000,
+    "model": "deepseek/deepseek-v4.1-flash",
+    "modelDisplayName": "ead457d1-1ab9-4ce6-9ef1-b8fcd362a124/deepseek/deepseek-v4.1-flash",
+    "initiator": "agent",
+    "apiEndpoint": "/responses",
+    "finishReason": "tool_calls",
+    "duration": 169867,
+    "timeToFirstTokenMs": 4073.4672,
+    "cost": 0,
+    "availableToolCount": 64,
+    "toolTokenCount": 27940,
+    "isByok": true
+  },
+  "probesOk": {
+    "attribution": true,
+    "contextInfo": true,
+    "heaviestMessages": true,
+    "currentModel": true,
+    "recomputeContextTokens": true,
+    "tools": true,
+    "usage": true,
+    "metadataSnapshot": true,
+    "activity": true,
+    "commands": true,
+    "canvases": true,
+    "eventLogRead": true,
+    "eventLogTail": true,
+    "instructions": true,
+    "skills": true,
+    "skillsInvoked": true,
+    "mcp": true,
+    "eventLogUsage": true,
+    "eventLogForward": true
+  }
+}

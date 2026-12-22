@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context detail</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div id="app" class="cd-app">
+  <header class="cd-strip" aria-label="Franja de contexto">
+    <div class="cd-strip-top">
+      <div class="cd-brand">
+        <span class="cd-logo" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" role="presentation">
+            <rect x="1" y="1" width="5" height="5" rx="1"></rect>
+            <rect x="7.5" y="1" width="5" height="5" rx="1" opacity=".75"></rect>
+            <rect x="14" y="1" width="5" height="5" rx="1" opacity=".45"></rect>
+            <rect x="1" y="7.5" width="5" height="5" rx="1" opacity=".75"></rect>
+            <rect x="7.5" y="7.5" width="5" height="5" rx="1"></rect>
+            <rect x="14" y="7.5" width="5" height="5" rx="1" opacity=".75"></rect>
+            <rect x="1" y="14" width="5" height="5" rx="1" opacity=".45"></rect>
+            <rect x="7.5" y="14" width="5" height="5" rx="1" opacity=".75"></rect>
+            <rect x="14" y="14" width="5" height="5" rx="1"></rect>
+          </svg>
+        </span>
+        <span class="cd-brand-text">
+          <strong>Context detail</strong>
+          <span class="cd-pill-muted">solo lectura</span>
+        </span>
+      </div>
+      <div class="cd-strip-actions">
+        <span id="conn" class="cd-conn" data-state="connecting" aria-live="polite"><i></i><span id="conn-label">Conectando…</span></span>
+        <button id="export" class="cd-btn" type="button" title="Guardar una copia del snapshot saneado en la carpeta de evidencia">Exportar</button>
+        <button id="refresh" class="cd-btn" type="button" title="Volver a consultar las APIs locales y el histórico events.jsonl">Actualizar</button>
+      </div>
+    </div>
+    <div id="bar" class="cd-bar cd-bar-pending" role="img" aria-label="Distribución del contexto"></div>
+    <div id="summary" class="cd-summary"></div>
+    <div class="cd-strip-foot">
+      <button id="base-pill" class="cd-base-pill" type="button" title="Cambiar la base de medición">Ventana actual</button>
+      <button id="lang-toggle" class="cd-lang-btn" type="button" title="Cambiar a English" aria-label="Idioma: español. Cambiar a English">EN</button>
+      <span id="captured" class="cd-captured"></span>
+    </div>
+  </header>
+  <div id="banner" class="cd-banner" role="alert" hidden></div>
+  <main id="main" class="cd-main"></main>
+  <footer class="cd-footer">
+    <span>Solo lectura · sin peticiones al modelo · datos locales de la sesión</span>
+    <span id="evidence-path" class="cd-footer-path"></span>
+  </footer>
+</div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

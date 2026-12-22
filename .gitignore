@@ -1,0 +1,17 @@
+# Runtime evidence and local session data (never commit)
+node_modules/
+*.log
+.env
+preferences.json
+snapshot.json
+runs.jsonl
+commands.jsonl
+.context-detail-evidence/
+files/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.tmp

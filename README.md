@@ -1,0 +1,142 @@
+# copilot-context-detail
+
+[![CI](https://github.com/japr26/copilot-context-detail/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/japr26/copilot-context-detail/actions/workflows/ci.yml)
+
+**Context detail** is a read-only, bilingual (Spanish/English) extension for the **GitHub Copilot desktop app**. It registers the `/context-detail` command and opens a right-sidebar canvas that shows how the context window is really being spent: composition by family and breakdown row, tool and MCP attribution, tools/MCP server sub-breakdown, skills, instructions, session usage and cache, throughput in tokens per second (`tk/s`), local call history, compactions, heaviest messages and diagnostics.
+
+Inspired by [japr26/dsh-context-detail](https://github.com/japr26/dsh-context-detail) (MIT, a plugin for DeepSeek Harness) and rebuilt from scratch for the GitHub Copilot canvas extension model.
+
+Leer en [español](README.es.md).
+
+---
+
+## Highlights
+
+- **Context strip (sticky header):** segmented bar by family (System / Tools / Messages), occupancy, used/limit tokens, family chips, session cache, last-call cache, **`tk/s` chip**, model and measurement-basis button.
+- **Two coherent measurement bases** with a switcher:
+  - **Current window** (default): the measured runtime total (`session.usage_info.currentTokens` live or `metadata.contextInfo.totalTokens`) with the `getContextAttribution()` composition rescaled by a single factor.
+  - **Last call:** `inputTokens` of the last main provider call (live `assistant.usage`, then `usage.getMetrics().lastCallInputTokens`, then the last `session.usage_record` from local history), with estimated row shares.
+- **Context window card:** its inner bar is painted by **breakdown rows** (System prompt, Custom instructions, System definitions, MCP definitions, Calls and results, Conversation and others, MCP servers, Skills) plus output reserve and free space, with a row-level legend. A dedicated **MCP servers** row comes from `getContextAttribution()` entries with `kind=mcpServer`.
+- **Tools & MCP:** active vs deferred tools, full tree by MCP server and tool, plus an estimated sub-breakdown: totals by server/group, MCP server context (`kind=mcpServer`) and **top 8 tools by cost** (`defs + calls`) with the rest grouped.
+- **Skills & instructions:** catalog, invoked/attributed skills, instruction sources metadata and runtime `instruction.update` notices (lengths only, never content).
+- **Session usage & cache + throughput (`tk/s`):**
+  - Provider totals: input, cache reads, cache writes, uncached input, output, reasoning, requests, by-model table.
+  - Cache hit blocks for the session and the last call (recovered from `session.usage_record` after reopening).
+  - **Tokens per second (tk/s):** last-call output rate (`outputTokens / duration`), post-TTFT generation rate (`outputTokens / (duration − timeToFirstTokenMs)`), prompt/prefill rate (`inputTokens / timeToFirstTokenMs`), total rate (`(input + output) / duration`) and the session average (`session outputTokens / totalApiDurationMs`). Missing or zero timings yield `—`, never `NaN` or `Infinity`.
+  - Last-call tool tokens (`toolTokenCount` / `availableToolCount`).
+- **History & growth (read-only `events.jsonl` adapter):**
+  - Incremental, read-only reader that only extracts whitelisted numeric metrics and metadata. It never stores message bodies, compaction summaries, instruction content or request IDs.
+  - Per-call series (input tokens bars coloured by cache-hit bucket, compaction markers), **Tools view** (`toolTokenCount`) and **Table view** with a **`tk/s` column** and tooltips.
+  - Session totals reconciled against `usage.getMetrics()` and a toggle to disable local history completely.
+- **Compactions:** attribution counter plus reconstructed detail from `session.compaction_start` / `session.compaction_complete` (tokens before/after, removed messages, checkpoint, duration, compaction call, summary length only).
+- **Heaviest messages:** up to 24 entries from `getContextHeaviestMessages({ limit: 24 })` with a role breakdown (`user` / `assistant` / `tool` / `system` / `other`) and the message table.
+- **Diagnostics & sources:** local API probe status, total reconciliation, history file/counter state, reconciliation deltas, runtime notes and limits.
+- **ES/EN interface:** one button toggles the language; the preference is persisted and applied to the UI, tooltips, model notes, RPC action payloads and exported snapshots.
+- **Export:** saves a sanitized `snapshot.json` in the session evidence folder and reports its size.
+
+## Requirements
+
+- GitHub Copilot desktop app with extension/canvas support (tested with `1.0.126-4` on Windows).
+- Extension runtime Node.js `24.x` (bundled with the app; tested with `v24.22.3`).
+- No `npm install`, no dependencies, no model requests. `@microsoft/copilot-sdk` is resolved automatically by the Copilot runtime.
+
+## Installation
+
+The repository root **is** the extension folder (`extension.mjs`, `extension.json`, renderer assets and tests).
+
+### User scope (recommended)
+
+```powershell
+git clone https://github.com/japr26/copilot-context-detail "$env:USERPROFILE\.copilot\extensions\context-detail"
+```
+
+```sh
+git clone https://github.com/japr26/copilot-context-detail "$HOME/.copilot/extensions/context-detail"
+```
+
+Reload extensions (or restart the app) and run `/context-detail` in a session.
+
+### Project scope
+
+Copy this repository into your trusted repository as `.github/extensions/context-detail/`, reload extensions and run `/context-detail`.
+
+### Sharing as a gist
+
+The folder includes `copilot-extension.json` (`{ "name": "context-detail", "version": 1 }`), so it can also be shared from the app with **Share extension as gist…** and installed back with **Install extension from gist…**.
+
+### Opening from the agent
+
+```
+open_canvas({ canvasId: "context-detail", instanceId: "context-detail-<first 8 chars of the session id>" })
+```
+
+The panel then refreshes live via SSE while the extension process is running.
+
+## Usage
+
+- `/context-detail` opens or focuses the **Context detail** canvas in the right sidebar.
+
+| Canvas action | Input | Purpose |
+| --- | --- | --- |
+| `refresh` | — | Re-query read-only local APIs and `events.jsonl`; returns the compact view. |
+| `snapshot` | — | Return the last compact view without re-querying. |
+| `export` | — | Persist the sanitized `snapshot.json` and return its path/size. |
+| `command_check` | — | Verify `/context-detail` is registered, execute it and confirm the canvas is open/focused. |
+| `set_base` | `{ "base": "window" \| "provider" }` | Change the measurement basis and persist it. |
+| `set_history` | `{ "enabled": true \| false }` | Enable/disable the local `events.jsonl` history reader. |
+| `set_lang` | `{ "lang": "es" \| "en" }` | Change the UI/model language and persist it. |
+
+UI controls: basis pill (`Base: Current window` / `Last call`), language button (`EN` / `ES`), history toggle, history view switch (`Bars` / `Tools` / `Table`), `Export` and `Refresh`.
+
+Preferences are stored as `{ "base": "window", "history": true, "lang": "es" }` in `<evidenceDir>/preferences.json`.
+
+## Privacy and security
+
+- **Local and read-only.** No model requests, no telemetry, no outbound network calls. The extension only talks to local session RPCs, local live events and the local `events.jsonl`.
+- **Never writes the repository or the session log.** It only writes its own sanitized evidence under `$COPILOT_HOME/session-state/<sessionId>/files/context-detail-evidence/` (`preferences.json`, `snapshot.json`, `runs.jsonl`, `commands.jsonl`) or the session workspace fallback.
+- **Strict whitelist for `events.jsonl`.** Only session IDs, timestamps, models, token counters, cache counters, durations, tool counts, compaction metadata, instruction lengths and resume/shutdown metadata are extracted. Message bodies, summaries, instruction text, tool arguments and request IDs are never persisted.
+- **Loopback canvas server.** Bound to `127.0.0.1` on an ephemeral port with a random 24-byte token in the URL (or `x-context-detail-token` header), compared with `timingSafeEqual`. Requests are checked for loopback `Host`, same-origin `Origin` on non-GET methods, known route and method, and body size; responses use a strict CSP, `nosniff`, `no-referrer`, `no-store` and `Permissions-Policy`. SSE connections are capped. Static assets (`/app.css`, `/app.js`, `/i18n.js`) are public but contain no session data.
+- **Sanitized evidence.** Secrets are redacted by key name and URL tokens are scrubbed before anything is written to evidence.
+- See [SECURITY.md](SECURITY.md) for the full security model and reporting instructions.
+
+## Architecture
+
+| File | Role |
+| --- | --- |
+| `extension.json` | Activation manifest: `/context-detail` command, `context-detail` canvas and its actions. |
+| `copilot-extension.json` | Gist sharing manifest (`name`, `version`). |
+| `extension.mjs` | Loopback HTTP server, auth/security guards, SSE, preferences, command and canvas action handlers, evidence persistence. |
+| `http-guard.mjs` | Pure security helpers: route table, token comparison, preference/query validation, Host/Origin/body/SSE guards. |
+| `collector.mjs` | Read-only collector: 21 local RPC probes in parallel with timeouts, incremental `events.jsonl` history, live event facts, snapshot builder and debounced auto-refresh. |
+| `history.mjs` | Pure incremental read-only adapter over `events.jsonl` (whitelist, partial-line carry, rotation/truncation reset, oversized-line guard). |
+| `model.mjs` | Pure presentation model: bases, families/rows, MCP row, `detailBarSegments`, tools breakdown, heaviest roles, usage/cache, `computeThroughput` (`tk/s`), history normalization, reconciliation, i18n hook. |
+| `i18n.mjs` | ES→EN dictionary (static strings + anchored dynamic templates) and DOM/model localization. Shared as `/i18n.js`. |
+| `sanitize.mjs` | Shape/value sanitization, secret/URL-token redaction, live event fact whitelist and `safeSessionId`. |
+| `renderer.html`, `renderer.css`, `renderer.js` | Dependency-free canvas UI built with `textContent` and SVG; responsive 300–500 px; SSE; toggles; tk/s metrics. |
+| `fixtures/phase0-real.json` | Sanitized fixture (demo paths only) used by the tests. |
+| `tests/*.test.mjs` | 57 unit tests covering model, history, i18n, breakdown, throughput and hardening. |
+
+## Testing
+
+```sh
+node --test tests/model.test.mjs tests/history.test.mjs tests/i18n.test.mjs tests/breakdown.test.mjs tests/throughput.test.mjs tests/hardening.test.mjs
+```
+
+**57/57 tests pass** (Node 24). CI runs the same command on every push and pull request (`.github/workflows/ci.yml`).
+
+## Known limitations
+
+- **`events.jsonl` is an internal format.** The adapter is experimental, incremental and tolerant to malformed lines, partial lines, rotation/truncation and oversized lines. If the file is missing or changes, the panel keeps working with the local RPCs and marks history as unavailable.
+- **Attribution is rescaled/estimated.** Family and row tokens on the Current window basis respread `getContextAttribution()` proportions to the measured runtime total; tool and server sub-breakdowns are estimates. The full tree keeps the exact per-entry weights.
+- **Heaviest messages** cover only the top 24 returned by `getContextHeaviestMessages({ limit: 24 })`; role percentages are relative to that top list, not the window.
+- **`tk/s` depends on provider timings.** `duration` and `timeToFirstTokenMs` come from `assistant.usage` (live) or `session.usage_record` (history). Missing, zero or inconsistent timings produce `—`. Session averages use `totalApiDurationMs`; total `in+out / s` is naturally large because cached input tokens count as input.
+- **Some events are ephemeral.** `session.usage_info` and `assistant.usage` only exist while received; the persisted `session.usage_record` history restores the last-call cache and timing details after reopening.
+- **MCP coverage** depends on what the runtime attributes: only `kind=mcpServer` entries form the MCP servers row; `mcp.list` does not report tokens per server itself.
+- **Manual checks not covered by CI:** cold app restart and typing `/context-detail` in the composer. The command handler is verified through RPC (`command_check`), and provider reloads/rehydration are verified during development.
+
+## Changelog and license
+
+- Changes: [CHANGELOG.md](CHANGELOG.md)
+- Security: [SECURITY.md](SECURITY.md)
+- License: [MIT](LICENSE) © 2026 japr26
+- Acknowledgement: design and terminology inspired by [japr26/dsh-context-detail](https://github.com/japr26/dsh-context-detail) (DeepSeek Harness plugin, MIT). This repository is an independent implementation for GitHub Copilot.

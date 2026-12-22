@@ -1,0 +1,55 @@
+# Changelog
+
+All notable changes to **copilot-context-detail** are documented here. Versions follow semantic versioning.
+
+## [3.0.0] — 2026-12-22
+
+Phase 3: throughput (`tk/s`), hardening and public distribution.
+
+### Added
+
+- **Tokens per second (`tk/s`) in the main panel:**
+  - `computeThroughput()` in `model.mjs` computes last-call output (`outputTokens / duration`), post-TTFT generation (`outputTokens / (duration − timeToFirstTokenMs)`), prompt/prefill (`inputTokens / timeToFirstTokenMs`) and total (`(input + output) / duration`) rates, plus the session average (`outputTokens / totalApiDurationMs`). Missing, zero, negative or inconsistent timings produce `null` / `—`, never `NaN` or `Infinity`.
+  - New **Tokens per second (tk/s)** block in the *Session usage & cache* card, `tk/s` chip in the sticky context strip, last-call duration/TTFT rows, `tk/s` detail rows.
+  - History series records keep `outputTps`, `generationTps`, `prefillTps` and `totalTps`; new `tk/s` metric, `tk/s` column in the Table view, `tk/s` in chart tooltips.
+  - Full ES/EN copy for all new labels, notes and tooltips.
+- **Hardening:**
+  - New `http-guard.mjs` with pure, unit-tested route table, timing-safe token authorization, strict preference/query normalization, loopback Host and same-origin Origin checks, body-size limit (`413`) and SSE connection cap (`429`).
+  - HTTP `405` with `Allow` for wrong methods, `Permissions-Policy` header, request/header/keep-alive timeouts, and a guarded idempotent server start (`entry.starting`).
+  - Atomic preferences write (temp file + rename, fallback direct write); sanitized session ids for evidence/events paths (`safeSessionId`).
+  - Live-event handler errors captured instead of thrown into the session emitter; oversized `events.jsonl` lines/carry skipped without unbounded buffering; `timeToFirstTokenMs` added to `session.usage_record` live facts.
+  - Evidence folder renamed to `context-detail-evidence`.
+- **Distribution:**
+  - Public repository layout: extension at repo root (`extension.json`, `extension.mjs`, modules, renderer, tests, sanitized fixture), `README.md` (English) and `README.es.md`, `SECURITY.md`, `LICENSE` (MIT), `CHANGELOG.md`, `.gitignore`, `copilot-extension.json` for gist sharing and a GitHub Actions CI workflow.
+  - Test fixture sanitized (demo user paths and a zeroed session id); no personal paths or session ids shipped.
+  - Test suite expanded from 41 to **57 tests** (`tests/throughput.test.mjs`, `tests/hardening.test.mjs`).
+- Schema `6`, phase `3.0`.
+
+## [2.2.0] — 2026-12-22
+
+- Breakdown-row inner bar and legend in the Context window card (`active.detailBarSegments`).
+- Dedicated **MCP servers** row/segment from `kind=mcpServer` attribution entries (clamped inside the messages bucket).
+- Tools sub-breakdown (`tools.breakdown`): by server/group, MCP server context, top 8 tools by cost and rest.
+- Heaviest messages raised to 24 with role breakdown (`byRole`), role bar and legend.
+- `toolTokenCount`, `availableToolCount` and `maxPromptTokens` carried in the history series, Tools view, Tools column, last-call metrics and tooltips.
+- Schema `5`, phase `2.2`; 41 tests.
+
+## [2.1.0] — 2026-12-22
+
+- Bilingual ES/EN layer (`i18n.mjs`): static + anchored dynamic templates, model localization on the server (`lang` in view/snapshot), DOM localization in the renderer, `set_lang` action, `/prefer-lang` endpoint and language button; persisted `lang` preference.
+- 32 tests.
+
+## [2.0.0] — 2026-12-22
+
+- Read-only incremental `events.jsonl` adapter (`history.mjs`): per-call usage series, cache buckets, session totals reconciled with `usage.getMetrics()`, compactions reconstructed from start/complete events, runtime instruction updates, resumes and shutdowns; disable-history preference.
+- Export sanitized snapshot; history card and compactions card.
+- 25 tests.
+
+## [1.0.0] — 2026-12-22
+
+- First complete panel: pure model (`model.mjs`), two coherent measurement bases (`window` / `provider`) with switcher and fallbacks, additive families/rows, tools/MCP tree, skills/instructions, usage & cache, preferences (`base`, `history`), SSE live updates and `/context-detail` command.
+- 15 tests.
+
+## [0.1.0] — 2026-12-22
+
+- Phase 0 spike: manifest, loopback canvas server with token, read-only RPC probes, sanitized snapshot/evidence, renderer shell and sanitized fixture.
