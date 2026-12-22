@@ -26,6 +26,7 @@ import {
     requestBodyTooLarge,
     sseCapacityExceeded
 } from "./http-guard.mjs";
+import { registerSseClient } from "./sse.mjs";
 
 const CANVAS_ID = "context-detail";
 const EXTENSION_DIR = dirname(fileURLToPath(import.meta.url));
@@ -304,12 +305,17 @@ function scheduleLivePersist(entry, delay = 1800) {
 }
 
 const collectorCallbacks = {
-    onLiveUpdate(entry) {
-        if (entry.snapshot) {
-            entry.snapshot.events.live = liveSummary(entry.live);
+    onLiveUpdate(entry, info = {}) {
+        if (!entry.snapshot) return;
+        entry.snapshot.events.live = liveSummary(entry.live);
+        // Solo las actualizaciones de vista (assistant.usage / session.usage_info)
+        // justifican empujar el snapshot completo por SSE; el resto de eventos
+        // (hooks, sandbox, shell_output…) pueden llegar a ráfagas y congelarían
+        // el panel si se reenviara ~0,5 MB por evento.
+        if (info.viewRefreshed) {
             scheduleBroadcast(entry);
+            scheduleLivePersist(entry);
         }
-        scheduleLivePersist(entry);
     },
     async onSnapshot(entry, snapshot) {
         void snapshot;
@@ -318,7 +324,7 @@ const collectorCallbacks = {
     }
 };
 
-function openEventStream(entry, req, res) {
+function openEventStream(entry, res) {
     if (sseCapacityExceeded(entry.clients.size)) {
         return sendJson(res, 429, { ok: false, error: "Demasiadas conexiones SSE abiertas" });
     }
@@ -333,21 +339,8 @@ function openEventStream(entry, req, res) {
     const initial = entry.snapshot ?? pendingState(entry);
     if (entry.snapshot) entry.snapshot.events.live = liveSummary(entry.live);
     res.write(`data: ${JSON.stringify(initial)}\n\n`);
-    const heartbeat = setInterval(() => {
-        try {
-            res.write(": keep-alive\n\n");
-        } catch {
-            // The close handler cleans up.
-        }
-    }, 15000);
-    req.on("close", () => {
-        clearInterval(heartbeat);
-        entry.clients.delete(res);
-    });
-    res.on("error", () => {
-        clearInterval(heartbeat);
-        entry.clients.delete(res);
-    });
+    const release = registerSseClient(res, () => entry.clients.delete(res));
+    if (res.destroyed || res.writableEnded) release();
 }
 
 async function handleHttp(entry, req, res) {
@@ -379,7 +372,7 @@ async function handleHttp(entry, req, res) {
 
     if (path === "/") return sendAsset(res, "text/html; charset=utf-8", HTML);
     if (path === "/state") return sendJson(res, 200, entry.snapshot ?? pendingState(entry));
-    if (path === "/events") return openEventStream(entry, req, res);
+    if (path === "/events") return openEventStream(entry, res);
 
     if (path === "/refresh") {
         const snapshot = await collectSnapshot(entry, { reason: "ui-refresh", trigger: "ui" });

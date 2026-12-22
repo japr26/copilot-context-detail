@@ -107,6 +107,7 @@ Preferences are stored as `{ "base": "window", "history": true, "lang": "es" }` 
 | `copilot-extension.json` | Gist sharing manifest (`name`, `version`). |
 | `extension.mjs` | Loopback HTTP server, auth/security guards, SSE, preferences, command and canvas action handlers, evidence persistence. |
 | `http-guard.mjs` | Pure security helpers: route table, token comparison, preference/query validation, Host/Origin/body/SSE guards. |
+| `sse.mjs` | SSE client lifecycle: keep-alive heartbeat while the response is open, release on `res` `close`/`error` (never on request `close`), idempotent cleanup. |
 | `collector.mjs` | Read-only collector: 21 local RPC probes in parallel with timeouts, incremental `events.jsonl` history, live event facts, snapshot builder and debounced auto-refresh. |
 | `history.mjs` | Pure incremental read-only adapter over `events.jsonl` (whitelist, partial-line carry, rotation/truncation reset, oversized-line guard). |
 | `model.mjs` | Pure presentation model: bases, families/rows, MCP row, `detailBarSegments`, tools breakdown, heaviest roles, usage/cache, `computeThroughput` (`tk/s`), history normalization, reconciliation, i18n hook. |
@@ -114,7 +115,7 @@ Preferences are stored as `{ "base": "window", "history": true, "lang": "es" }` 
 | `sanitize.mjs` | Shape/value sanitization, secret/URL-token redaction, live event fact whitelist and `safeSessionId`. |
 | `renderer.html`, `renderer.css`, `renderer.js` | Dependency-free canvas UI built with `textContent` and SVG; responsive 300–500 px; SSE; toggles; tk/s metrics. |
 | `fixtures/phase0-real.json` | Sanitized fixture (demo paths only) used by the tests. |
-| `tests/*.test.mjs` | 57 unit tests covering model, history, i18n, breakdown, throughput and hardening. |
+| `tests/*.test.mjs` | 59 unit tests covering model, history, i18n, breakdown, throughput, hardening and SSE lifecycle/broadcast policy. |
 
 ## Testing
 
@@ -122,7 +123,7 @@ Preferences are stored as `{ "base": "window", "history": true, "lang": "es" }` 
 node --test tests/model.test.mjs tests/history.test.mjs tests/i18n.test.mjs tests/breakdown.test.mjs tests/throughput.test.mjs tests/hardening.test.mjs
 ```
 
-**57/57 tests pass** (Node 24). CI runs the same command on every push and pull request (`.github/workflows/ci.yml`).
+**59/59 tests pass** (Node 24). CI runs the same command on every push and pull request (`.github/workflows/ci.yml`).
 
 ## Known limitations
 

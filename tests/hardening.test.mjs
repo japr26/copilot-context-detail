@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { EventEmitter } from "node:events";
 
 import {
     allowedMethods,
@@ -23,6 +24,8 @@ import {
     ingestHistoryText,
     MAX_HISTORY_LINE_CHARS
 } from "../history.mjs";
+import { registerSseClient, SSE_HEARTBEAT_MS } from "../sse.mjs";
+import { attachSession, createEntry } from "../collector.mjs";
 
 const read = (relative) => fs.readFileSync(new URL(relative, import.meta.url), "utf8");
 const manifest = JSON.parse(read("../extension.json"));
@@ -64,7 +67,7 @@ test("manifest declares exactly the expected command, canvas and actions with al
     assert.deepEqual(copilotManifest, { name: "context-detail", version: 1 });
 
     // stdout is reserved for JSON-RPC: no console.log or unsafe DOM sinks in shipped code.
-    for (const file of ["extension.mjs", "collector.mjs", "history.mjs", "model.mjs", "i18n.mjs", "sanitize.mjs", "http-guard.mjs", "renderer.js"]) {
+    for (const file of ["extension.mjs", "collector.mjs", "history.mjs", "model.mjs", "i18n.mjs", "sanitize.mjs", "http-guard.mjs", "sse.mjs", "renderer.js"]) {
         const source = read(`../${file}`);
         assert.equal(/console\.log\s*\(/.test(source), false, `console.log found in ${file}`);
         assert.equal(/innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\s*\(|new Function\s*\(/.test(source), false, `unsafe sink found in ${file}`);
@@ -309,4 +312,136 @@ test("history adapter skips oversized lines and carry without unbounded bufferin
     assert.equal(normal.usage.count, 1);
     assert.equal(normal.usage.totals.inputTokens, 10);
     assert.equal(normal.carry, "");
+});
+
+test("SSE clients stay registered until the response closes and release exactly once", async () => {
+    // Regression: cleanup used to listen on req 'close', which fires when the GET
+    // request completes, so clients were removed immediately and the panel froze.
+    const res = new EventEmitter();
+    res.writableEnded = false;
+    res.destroyed = false;
+    const writes = [];
+    res.write = (chunk) => {
+        writes.push(chunk);
+        return true;
+    };
+    let releases = 0;
+    const release = registerSseClient(res, () => {
+        releases += 1;
+    }, { heartbeatMs: 10 });
+
+    await new Promise((resolve) => setTimeout(resolve, 45));
+    assert.ok(writes.filter((chunk) => chunk === ": keep-alive\n\n").length >= 2, "heartbeat should keep firing while open");
+    assert.equal(releases, 0);
+
+    // A response error releases once; a later close must not release again.
+    res.emit("error", new Error("connection reset"));
+    assert.equal(releases, 1);
+    const writesAfterRelease = writes.length;
+    res.emit("close");
+    assert.equal(releases, 1);
+    release();
+    assert.equal(releases, 1);
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    assert.equal(writes.length, writesAfterRelease, "heartbeat must stop after release");
+
+    // Close is also idempotent, never throws from user cleanup and clears the timer.
+    const res2 = new EventEmitter();
+    res2.writableEnded = false;
+    res2.destroyed = false;
+    res2.write = () => true;
+    let releases2 = 0;
+    registerSseClient(res2, () => {
+        releases2 += 1;
+        throw new Error("cleanup failure");
+    }, { heartbeatMs: 1000 });
+    assert.doesNotThrow(() => res2.emit("close"));
+    res2.emit("error", new Error("late error"));
+    assert.equal(releases2, 1);
+    assert.equal(SSE_HEARTBEAT_MS, 15000);
+
+    // A response that already ended is released when close is emitted.
+    const res3 = new EventEmitter();
+    res3.writableEnded = true;
+    res3.destroyed = true;
+    res3.write = () => true;
+    let releases3 = 0;
+    registerSseClient(res3, () => {
+        releases3 += 1;
+    });
+    res3.emit("close");
+    assert.equal(releases3, 1);
+
+    const openEventStreamSource = extensionSource.slice(extensionSource.indexOf("function openEventStream"), extensionSource.indexOf("async function handleHttp"));
+    assert.ok(openEventStreamSource.includes("registerSseClient(res, () => entry.clients.delete(res))"));
+    assert.ok(openEventStreamSource.includes("if (res.destroyed || res.writableEnded) release()"));
+    assert.equal(/req\.on\(\s*["']close["']/.test(extensionSource), false, "SSE cleanup must not listen to request close");
+    const sseSource = read("../sse.mjs");
+    assert.ok(sseSource.includes('res.on("close", release)'));
+    assert.ok(sseSource.includes('res.on("error", release)'));
+});
+
+test("collector marks only live view events as viewRefreshed so SSE broadcasts cannot storm", () => {
+    const fixture = JSON.parse(read("../fixtures/phase0-real.json"));
+    const listeners = [];
+    const session = {
+        on(handler) {
+            listeners.push(handler);
+            return () => {};
+        }
+    };
+    const entry = createEntry({ instanceId: "test-instance", extensionId: "test-ext", sessionId: "test-session", evidenceDir: undefined });
+    entry.snapshot = { events: { live: null }, checks: {} };
+    entry.modelInput = {
+        ...fixture,
+        preferenceBase: "window",
+        capturedAt: fixture.capturedAt,
+        trigger: "test",
+        evidenceDir: "test-evidence",
+        sessionId: "test-session",
+        historyDisabled: false
+    };
+    const calls = [];
+    attachSession(entry, session, undefined, {
+        onLiveUpdate(_entry, info) {
+            calls.push(info);
+        },
+        onSnapshot() {}
+    });
+    assert.equal(listeners.length, 1);
+    const emit = (event) => listeners[0](event);
+
+    emit({ type: "tool.shell_output", timestamp: "2026-01-01T00:00:00.000Z", data: { output: "streamed output" } });
+    emit({ type: "hook.start", timestamp: "2026-01-01T00:00:00.100Z", data: {} });
+    emit({ type: "session.background_tasks_changed", timestamp: "2026-01-01T00:00:00.200Z", data: {} });
+    assert.deepEqual(calls.slice(0, 3), [
+        { type: "tool.shell_output", viewRefreshed: false },
+        { type: "hook.start", viewRefreshed: false },
+        { type: "session.background_tasks_changed", viewRefreshed: false }
+    ]);
+    assert.equal(entry.snapshot.view, undefined, "noisy events must not rebuild the view");
+
+    emit({
+        type: "assistant.usage",
+        timestamp: "2026-01-01T00:00:01.000Z",
+        data: { inputTokens: 500, outputTokens: 20, cacheReadTokens: 300, cacheWriteTokens: 0, duration: 1000, timeToFirstTokenMs: 100 }
+    });
+    assert.equal(calls[3].type, "assistant.usage");
+    assert.equal(calls[3].viewRefreshed, true);
+    assert.equal(entry.snapshot.view.trigger, "live");
+    assert.equal(entry.snapshot.view.usage.throughput.lastCall.outputTps, 20);
+    assert.ok(entry.lastView);
+
+    emit({ type: "session.usage_info", timestamp: "2026-01-01T00:00:02.000Z", data: { currentTokens: 1234, tokenLimit: 10000 } });
+    assert.equal(calls[4].type, "session.usage_info");
+    assert.equal(calls[4].viewRefreshed, true);
+    assert.equal(entry.snapshot.view.trigger, "live");
+    assert.equal(entry.snapshot.view.usage.throughput.lastCall.outputTps, 20);
+
+    listeners[0](null);
+    assert.equal(calls.length, 5);
+
+    assert.ok(extensionSource.includes("if (info.viewRefreshed)"));
+    assert.ok(extensionSource.includes("scheduleBroadcast(entry);"));
+    assert.ok(extensionSource.includes("scheduleLivePersist(entry);"));
 });

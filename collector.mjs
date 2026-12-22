@@ -612,15 +612,17 @@ function handleLiveEvent(entry, event) {
     live.recent.push({ type, at, facts: facts ?? null });
     if (live.recent.length > LIVE_RECENT_LIMIT) live.recent.shift();
 
+    let viewRefreshed = false;
     if (LIVE_VIEW_EVENTS.has(type) && entry.modelInput && entry.snapshot) {
         try {
             refreshViewModel(entry, { trigger: "live", capturedAt: nowIso() });
+            viewRefreshed = true;
         } catch (error) {
             entry.snapshot.viewError = errorInfo(error);
         }
     }
 
-    if (entry.callbacks.onLiveUpdate) entry.callbacks.onLiveUpdate(entry);
+    if (entry.callbacks.onLiveUpdate) entry.callbacks.onLiveUpdate(entry, { type, viewRefreshed });
 
     if (AUTO_REFRESH_EVENTS.has(type) && type !== "session.shutdown") {
         if (entry.refreshTimer) clearTimeout(entry.refreshTimer);

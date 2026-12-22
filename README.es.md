@@ -107,6 +107,7 @@ Las preferencias se guardan como `{ "base": "window", "history": true, "lang": "
 | `copilot-extension.json` | Manifiesto para compartir por gist (`name`, `version`). |
 | `extension.mjs` | Servidor HTTP loopback, guardas de seguridad, SSE, preferencias, handlers de comando/acciones del canvas y persistencia de evidencia. |
 | `http-guard.mjs` | Ayudas puras de seguridad: tabla de rutas, comparación de token, validación de preferencias/parámetros, guardas de Host/Origin/cuerpo/SSE. |
+| `sse.mjs` | Ciclo de vida de clientes SSE: heartbeat mientras la respuesta sigue abierta, liberación en `close`/`error` de `res` (nunca en `close` de la petición) y limpieza idempotente. |
 | `collector.mjs` | Colector de solo lectura: 21 sondas RPC locales en paralelo con timeout, histórico incremental de `events.jsonl`, hechos de eventos en vivo, constructor de snapshot y auto-refresco con debounce. |
 | `history.mjs` | Adaptador puro incremental de solo lectura sobre `events.jsonl` (lista blanca, arrastre de líneas parciales, reinicio por rotación/truncado, tope de líneas gigantes). |
 | `model.mjs` | Modelo puro de presentación: bases, familias/filas, fila MCP, `detailBarSegments`, desglose de herramientas, roles de mensajes, uso/caché, `computeThroughput` (`tk/s`), normalización del histórico, reconciliación y hook de i18n. |
@@ -114,7 +115,7 @@ Las preferencias se guardan como `{ "base": "window", "history": true, "lang": "
 | `sanitize.mjs` | Saneado de formas/valores, redacción de secretos/tokens de URL, lista blanca de hechos de eventos en vivo y `safeSessionId`. |
 | `renderer.html`, `renderer.css`, `renderer.js` | UI del canvas sin dependencias, construida con `textContent` y SVG; responsive 300–500 px; SSE; conmutadores; métricas tk/s. |
 | `fixtures/phase0-real.json` | Fixture saneado (rutas de demostración) usado por los tests. |
-| `tests/*.test.mjs` | 57 tests unitarios de modelo, histórico, i18n, desglose, rendimiento (tk/s) y endurecimiento. |
+| `tests/*.test.mjs` | 59 tests unitarios de modelo, histórico, i18n, desglose, rendimiento (tk/s), endurecimiento y ciclo de vida SSE/política de broadcast. |
 
 ## Tests
 
@@ -122,7 +123,7 @@ Las preferencias se guardan como `{ "base": "window", "history": true, "lang": "
 node --test tests/model.test.mjs tests/history.test.mjs tests/i18n.test.mjs tests/breakdown.test.mjs tests/throughput.test.mjs tests/hardening.test.mjs
 ```
 
-**57/57 tests pasan** (Node 24). CI ejecuta el mismo comando en cada push y pull request (`.github/workflows/ci.yml`).
+**59/59 tests pasan** (Node 24). CI ejecuta el mismo comando en cada push y pull request (`.github/workflows/ci.yml`).
 
 ## Límites conocidos
 

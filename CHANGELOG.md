@@ -2,6 +2,18 @@
 
 All notable changes to **copilot-context-detail** are documented here. Versions follow semantic versioning.
 
+## [3.0.2] — 2026-12-22
+
+### Fixed
+
+- **Frozen panel (SSE clients dropped immediately).** The Phase 3 `req.resume()` completes the GET request stream, and Node then emits `close` on the request (`req`) right away. The old cleanup listened to `req.on("close")`, so every SSE client was removed and its heartbeat cleared right after the initial snapshot, and subsequent broadcasts never reached the iframe. SSE lifecycle now lives in `sse.mjs`: clients stay registered while the **response** is open, the 15 s keep-alive heartbeat keeps running, and release happens on `res` `close`/`error` (idempotent).
+- **Broadcast storm while the agent works.** `onLiveUpdate` used to push the full snapshot (~450 KB) on every live event, including high-frequency non-view events (`hook.start`/`end`, `tool.shell_output`, `sandbox.decision`, `session.background_tasks_changed`), saturating the renderer. Broadcasts and live persistence are now scheduled only when a live view event actually refreshed the model (`assistant.usage`, `session.usage_info`); auto-refresh snapshots and explicit refreshes still broadcast as before.
+
+### Tests
+
+- 59 tests (added regression tests for SSE lifecycle/policy: cleanup on response close, not request close; only view-refreshing live events request a broadcast; noisy events never rebuild the view).
+- Live validation: SSE client receives the initial snapshot, refresh broadcast and the 15 s heartbeat; a headless Chrome page updates its DOM from `En vivo` to `Actualizado` after a `/refresh` push without reloading, stays stable while idle and reports 0 console errors.
+
 ## [3.0.1] — 2026-12-22
 
 ### Changed
