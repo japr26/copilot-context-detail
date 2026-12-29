@@ -2,6 +2,19 @@
 
 All notable changes to **copilot-context-detail** are documented here. Versions follow semantic versioning.
 
+## [3.0.4] — 2026-12-29
+
+### Added
+
+- **Actionable launch-permission guidance.** When `/context-detail` fails because the app declined to launch the extension (missing `extension-launch` user consent, typical of Autopilot sessions), the command records `launchPermission: true` in `commands.jsonl` and posts an ephemeral timeline message (Spanish or English, following the saved language preference) explaining how to approve the extension once. New `launch-hints.mjs` module: `isLaunchPermissionError`, `extensionIdFromError`, `launchPermissionHint`.
+
+### Documentation
+
+- New troubleshooting section in `README.md` and `README.es.md`: a user-scoped extension needs explicit user consent to launch; Autopilot sessions cannot show that prompt and the app declines with `denied-no-approval-rule-and-could-not-request-from-user`. Documents the one-time approval and notes that extensions cannot relax session permissions themselves.
+
+### Tests
+
+- 61 tests (added launch-hint coverage: runtime error matching, extension id extraction, ES/EN hints and command-handler logging).
 ## [3.0.3] — 2026-12-22
 
 ### Fixed

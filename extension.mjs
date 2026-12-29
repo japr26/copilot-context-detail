@@ -28,6 +28,7 @@ import {
 } from "./http-guard.mjs";
 import { registerSseClient } from "./sse.mjs";
 import { fallbackInstanceId, openContextDetailCanvas } from "./command-open.mjs";
+import { extensionIdFromError, isLaunchPermissionError, launchPermissionHint } from "./launch-hints.mjs";
 
 const CANVAS_ID = "context-detail";
 const EXTENSION_DIR = dirname(fileURLToPath(import.meta.url));
@@ -71,6 +72,15 @@ function nowIso() {
 function canonicalInstanceId(session) {
     const compact = String(session?.sessionId || "session").replace(/[^A-Za-z0-9]/g, "").slice(0, 8) || "session";
     return `context-detail-${compact}`;
+}
+
+function preferredLangForEvidence(evidenceDir) {
+    try {
+        const raw = JSON.parse(readFileSync(join(evidenceDir, "preferences.json"), "utf8"));
+        return raw?.lang === "en" ? "en" : DEFAULT_LANG;
+    } catch {
+        return DEFAULT_LANG;
+    }
 }
 
 function resolveEvidenceDir(session) {
@@ -925,12 +935,23 @@ async function handleContextDetailCommand(commandContext) {
             // Logging to the timeline is best-effort.
         }
     } catch (error) {
+        const message = String(error?.message || error);
+        const launchPermission = isLaunchPermissionError(message);
         appendJsonLine(logPath, {
             at: nowIso(),
             event: "command_open_error",
-            error: String(error?.message || error),
-            code: error?.code ?? null
+            error: message,
+            code: error?.code ?? null,
+            launchPermission
         });
+        if (launchPermission) {
+            const hint = launchPermissionHint(preferredLangForEvidence(evidenceDir), extensionIdFromError(message));
+            try {
+                await session.log(hint, { ephemeral: true });
+            } catch {
+                // Logging to the timeline is best-effort.
+            }
+        }
     }
 }
 

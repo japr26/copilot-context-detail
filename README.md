@@ -111,6 +111,7 @@ Preferences are stored as `{ "base": "window", "history": true, "lang": "es" }` 
 | `http-guard.mjs` | Pure security helpers: route table, token comparison, preference/query validation, Host/Origin/body/SSE guards. |
 | `sse.mjs` | SSE client lifecycle: keep-alive heartbeat while the response is open, release on `res` `close`/`error` (never on request `close`), idempotent cleanup. |
 | `command-open.mjs` | Resilient `/context-detail` open: recovers the canonical instance id if a previous provider still holds it (close + reopen) and falls back to `<canonical>-alt` otherwise. |
+| `launch-hints.mjs` | Turns the runtime `extension-launch` permission failure into an actionable ES/EN hint for the timeline; extracts the extension id from the runtime message. |
 | `collector.mjs` | Read-only collector: 21 local RPC probes in parallel with timeouts, incremental `events.jsonl` history, live event facts, snapshot builder and debounced auto-refresh. |
 | `history.mjs` | Pure incremental read-only adapter over `events.jsonl` (whitelist, partial-line carry, rotation/truncation reset, oversized-line guard). |
 | `model.mjs` | Pure presentation model: bases, families/rows, MCP row, `detailBarSegments`, tools breakdown, heaviest roles, usage/cache, `computeThroughput` (`tk/s`), history normalization, reconciliation, i18n hook. |
@@ -118,7 +119,7 @@ Preferences are stored as `{ "base": "window", "history": true, "lang": "es" }` 
 | `sanitize.mjs` | Shape/value sanitization, secret/URL-token redaction, live event fact whitelist and `safeSessionId`. |
 | `renderer.html`, `renderer.css`, `renderer.js` | Dependency-free canvas UI built with `textContent` and SVG; responsive 300–500 px; SSE; toggles; tk/s metrics. |
 | `fixtures/phase0-real.json` | Sanitized fixture (demo paths only) used by the tests. |
-| `tests/*.test.mjs` | 60 unit tests covering model, history, i18n, breakdown, throughput, hardening, SSE lifecycle/broadcast policy and command-open recovery. |
+| `tests/*.test.mjs` | 61 unit tests covering model, history, i18n, breakdown, throughput, hardening, SSE lifecycle/broadcast policy, command-open recovery and launch-permission guidance. |
 
 ## Testing
 
@@ -126,7 +127,7 @@ Preferences are stored as `{ "base": "window", "history": true, "lang": "es" }` 
 node --test tests/model.test.mjs tests/history.test.mjs tests/i18n.test.mjs tests/breakdown.test.mjs tests/throughput.test.mjs tests/hardening.test.mjs
 ```
 
-**60/60 tests pass** (Node 24). CI runs the same command on every push and pull request (`.github/workflows/ci.yml`).
+**61/61 tests pass** (Node 24). CI runs the same command on every push and pull request (`.github/workflows/ci.yml`).
 
 ## Known limitations
 
@@ -138,6 +139,25 @@ node --test tests/model.test.mjs tests/history.test.mjs tests/i18n.test.mjs test
 - **MCP coverage** depends on what the runtime attributes: only `kind=mcpServer` entries form the MCP servers row; `mcp.list` does not report tokens per server itself.
 - **Manual checks not covered by CI:** cold app restart and typing `/context-detail` in the composer. The command handler is verified through RPC (`command_check`), and provider reloads/rehydration are verified during development.
 
+## Troubleshooting: launch blocked in other sessions
+
+The app requires explicit user consent before launching a user-scoped extension (the runtime `extension-launch` permission). When a session runs in **Autopilot**, the host cannot show that consent prompt, so `session.canvas.open` is declined before any extension code runs:
+
+```
+Extension "user:context-detail" could not launch: denied-no-approval-rule-and-could-not-request-from-user
+```
+
+This is an app/runtime security control, not a panel failure: extensions are not allowed to relax session permissions themselves. Sessions that already hold a stored approval keep working; brand-new sessions only inherit a persisted approval.
+
+To approve it once and use the panel in every session:
+
+1. Open the session where you want the panel and switch it out of Autopilot (Interactive or Assisted mode).
+2. Run `/context-detail` (or open the Context detail canvas). The app asks for permission to launch the extension.
+3. Pick the option that remembers the approval, for example always allow it for any repository or folder and, when offered, for unattended sessions.
+
+After that the runtime auto-approves the launch in later sessions, including Autopilot ones. Alternatively, a session whose permission mode is **Allow all** auto-approves extension launches, at the cost of relaxing the other approvals in that session.
+
+When `/context-detail` is blocked, the command writes `launchPermission: true` to `commands.jsonl` and posts an ephemeral timeline message with these steps in the active language.
 ## Changelog and license
 
 - Changes: [CHANGELOG.md](CHANGELOG.md)

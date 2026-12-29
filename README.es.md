@@ -111,6 +111,7 @@ Las preferencias se guardan como `{ "base": "window", "history": true, "lang": "
 | `http-guard.mjs` | Ayudas puras de seguridad: tabla de rutas, comparación de token, validación de preferencias/parámetros, guardas de Host/Origin/cuerpo/SSE. |
 | `sse.mjs` | Ciclo de vida de clientes SSE: heartbeat mientras la respuesta sigue abierta, liberación en `close`/`error` de `res` (nunca en `close` de la petición) y limpieza idempotente. |
 | `command-open.mjs` | Apertura robusta de `/context-detail`: recupera el id canónico si un proveedor anterior aún lo retiene (cerrar + reabrir) y, si no, usa `<canonical>-alt` como alternativa. |
+| `launch-hints.mjs` | Convierte el fallo de permiso `extension-launch` del runtime en una indicación ES/EN accionable para la línea de tiempo; extrae el id de la extensión del mensaje del runtime. |
 | `collector.mjs` | Colector de solo lectura: 21 sondas RPC locales en paralelo con timeout, histórico incremental de `events.jsonl`, hechos de eventos en vivo, constructor de snapshot y auto-refresco con debounce. |
 | `history.mjs` | Adaptador puro incremental de solo lectura sobre `events.jsonl` (lista blanca, arrastre de líneas parciales, reinicio por rotación/truncado, tope de líneas gigantes). |
 | `model.mjs` | Modelo puro de presentación: bases, familias/filas, fila MCP, `detailBarSegments`, desglose de herramientas, roles de mensajes, uso/caché, `computeThroughput` (`tk/s`), normalización del histórico, reconciliación y hook de i18n. |
@@ -118,7 +119,7 @@ Las preferencias se guardan como `{ "base": "window", "history": true, "lang": "
 | `sanitize.mjs` | Saneado de formas/valores, redacción de secretos/tokens de URL, lista blanca de hechos de eventos en vivo y `safeSessionId`. |
 | `renderer.html`, `renderer.css`, `renderer.js` | UI del canvas sin dependencias, construida con `textContent` y SVG; responsive 300–500 px; SSE; conmutadores; métricas tk/s. |
 | `fixtures/phase0-real.json` | Fixture saneado (rutas de demostración) usado por los tests. |
-| `tests/*.test.mjs` | 60 tests unitarios de modelo, histórico, i18n, desglose, rendimiento (tk/s), endurecimiento, ciclo de vida SSE/política de broadcast y recuperación de apertura del comando. |
+| `tests/*.test.mjs` | 61 tests unitarios de modelo, histórico, i18n, desglose, rendimiento (tk/s), endurecimiento, ciclo de vida SSE/política de broadcast, recuperación de apertura del comando y guía de permiso de lanzamiento. |
 
 ## Tests
 
@@ -126,7 +127,7 @@ Las preferencias se guardan como `{ "base": "window", "history": true, "lang": "
 node --test tests/model.test.mjs tests/history.test.mjs tests/i18n.test.mjs tests/breakdown.test.mjs tests/throughput.test.mjs tests/hardening.test.mjs
 ```
 
-**60/60 tests pasan** (Node 24). CI ejecuta el mismo comando en cada push y pull request (`.github/workflows/ci.yml`).
+**61/61 tests pasan** (Node 24). CI ejecuta el mismo comando en cada push y pull request (`.github/workflows/ci.yml`).
 
 ## Límites conocidos
 
@@ -138,6 +139,25 @@ node --test tests/model.test.mjs tests/history.test.mjs tests/i18n.test.mjs test
 - **Cobertura MCP** depende de lo que atribuya el runtime: solo las entradas `kind=mcpServer` forman la fila de servidores MCP; `mcp.list` no informa tokens por servidor por sí solo.
 - **Comprobaciones manuales no cubiertas por CI:** reinicio en frío de la app y escritura de `/context-detail` en el compositor. El handler del comando se verifica por RPC (`command_check`) y las recargas/rehidratación del proveedor se verifican durante el desarrollo.
 
+## Solución de problemas: lanzamiento bloqueado en otras sesiones
+
+La app exige consentimiento explícito del usuario antes de lanzar una extensión de ámbito de usuario (permiso `extension-launch` del runtime). Cuando una sesión está en modo **Autopilot**, el host no puede mostrar ese aviso de consentimiento, así que `session.canvas.open` se rechaza antes de que se ejecute código de la extensión:
+
+```
+Extension "user:context-detail" could not launch: denied-no-approval-rule-and-could-not-request-from-user
+```
+
+Es un control de seguridad de la app/runtime, no un fallo del panel: las extensiones no pueden relajar por sí mismas los permisos de la sesión. Las sesiones que ya tienen una aprobación guardada siguen funcionando; las sesiones nuevas solo heredan la aprobación persistida.
+
+Para aprobarlo una vez y usar el panel en todas las sesiones:
+
+1. Abre la sesión donde quieras el panel y sal de Autopilot (modo Interactivo o Asistido).
+2. Ejecuta `/context-detail` (o abre el canvas Context detail). La app pide permiso para lanzar la extensión.
+3. Elige la opción que recuerda la aprobación, por ejemplo permitir siempre para cualquier repositorio o carpeta y, si aparece, para sesiones desatendidas.
+
+Después, el runtime aprueba automáticamente el lanzamiento en las siguientes sesiones, incluidas las de Autopilot. Como alternativa, una sesión con modo de permisos **Permitir todo** (Allow all) aprueba automáticamente los lanzamientos de extensiones, a costa de relajar el resto de aprobaciones de esa sesión.
+
+Cuando `/context-detail` queda bloqueado, el comando escribe `launchPermission: true` en `commands.jsonl` y publica un mensaje efímero en la línea de tiempo con estos pasos en el idioma activo.
 ## Changelog y licencia
 
 - Cambios: [CHANGELOG.md](CHANGELOG.md)

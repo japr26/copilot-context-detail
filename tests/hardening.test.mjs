@@ -27,6 +27,7 @@ import {
 import { registerSseClient, SSE_HEARTBEAT_MS } from "../sse.mjs";
 import { attachSession, createEntry } from "../collector.mjs";
 import { fallbackInstanceId, isCanvasOwnershipError, openContextDetailCanvas } from "../command-open.mjs";
+import { extensionIdFromError, isLaunchPermissionError, launchPermissionHint } from "../launch-hints.mjs";
 
 const read = (relative) => fs.readFileSync(new URL(relative, import.meta.url), "utf8");
 const manifest = JSON.parse(read("../extension.json"));
@@ -68,7 +69,7 @@ test("manifest declares exactly the expected command, canvas and actions with al
     assert.deepEqual(copilotManifest, { name: "context-detail", version: 1 });
 
     // stdout is reserved for JSON-RPC: no console.log or unsafe DOM sinks in shipped code.
-    for (const file of ["extension.mjs", "collector.mjs", "history.mjs", "model.mjs", "i18n.mjs", "sanitize.mjs", "http-guard.mjs", "sse.mjs", "command-open.mjs", "renderer.js"]) {
+    for (const file of ["extension.mjs", "collector.mjs", "history.mjs", "model.mjs", "i18n.mjs", "sanitize.mjs", "http-guard.mjs", "sse.mjs", "command-open.mjs", "launch-hints.mjs", "renderer.js"]) {
         const source = read(`../${file}`);
         assert.equal(/console\.log\s*\(/.test(source), false, `console.log found in ${file}`);
         assert.equal(/innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\s*\(|new Function\s*\(/.test(source), false, `unsafe sink found in ${file}`);
@@ -484,6 +485,45 @@ test("command open releases or falls back when the canonical canvas instance is 
         /transport closed/
     );
     assert.equal(unrelatedCalls, 1);
+});
+
+test("launch permission failures produce an actionable hint in the session language", () => {
+    // The runtime/host requires user consent (`extension-launch`) before a
+    // user-scoped extension starts; Autopilot sessions decline it without any
+    // extension code running. When /context-detail hits that failure it must
+    // explain the next step instead of failing silently.
+    const runtimeMessage = 'Request session.canvas.open failed with message: Extension "user:context-detail" could not launch: denied-no-approval-rule-and-could-not-request-from-user';
+    assert.equal(isLaunchPermissionError(new Error(runtimeMessage)), true);
+    assert.equal(isLaunchPermissionError("denied-no-approval-rule-and-could-not-request-from-user"), true);
+    assert.equal(isLaunchPermissionError("Extension \"user:context-detail\" could not launch: transport closed"), true);
+    assert.equal(isLaunchPermissionError(new Error("Canvas instance ID \"x\" is already owned by a different canvas.")), false);
+    assert.equal(isLaunchPermissionError(new Error("transport closed")), false);
+    assert.equal(isLaunchPermissionError(undefined), false);
+    assert.equal(isLaunchPermissionError(null), false);
+
+    assert.equal(extensionIdFromError(runtimeMessage), "user:context-detail");
+    assert.equal(extensionIdFromError("Extension \"project:context-detail\" could not launch: denied"), "project:context-detail");
+    assert.equal(extensionIdFromError("transport closed"), null);
+    assert.equal(extensionIdFromError(undefined), null);
+
+    const es = launchPermissionHint("es", "user:context-detail");
+    const en = launchPermissionHint("en", "user:context-detail");
+    for (const hint of [es, en]) {
+        assert.ok(hint.includes("user:context-detail"));
+        assert.ok(/autopilot/i.test(hint));
+        assert.ok(hint.includes("/context-detail"));
+        assert.ok(hint.includes("always-allow") || hint.includes("permitir siempre"));
+        assert.ok(hint.includes("Allow all") || hint.includes("Permitir todo"));
+    }
+    assert.ok(es.startsWith("Context detail no pudo iniciarse"));
+    assert.ok(en.startsWith("Context detail could not start"));
+    assert.ok(launchPermissionHint("es", null).includes("context-detail"));
+    assert.ok(launchPermissionHint("en", undefined).includes("context-detail"));
+
+    assert.ok(extensionSource.includes("isLaunchPermissionError"));
+    assert.ok(extensionSource.includes("launchPermissionHint"));
+    assert.ok(extensionSource.includes("await session.log(hint, { ephemeral: true })"));
+    assert.ok(extensionSource.includes("launchPermission"));
 });
 
 test("collector marks only live view events as viewRefreshed so SSE broadcasts cannot storm", () => {
