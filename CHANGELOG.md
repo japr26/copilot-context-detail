@@ -2,6 +2,18 @@
 
 All notable changes to **copilot-context-detail** are documented here. Versions follow semantic versioning.
 
+## [3.0.5] — 2026-12-29
+
+### Documentation
+
+- Corrected the launch-permission troubleshooting in `README.md` and `README.es.md` with the behaviour observed in the app:
+  - An "always allow" consent is persisted per session working directory (`permissions-config.json` → `locations` → `tool_approvals`, kind `extension-permission-access`). Each chat session runs in its own folder, so an approval in one chat does not cover other chats or new sessions.
+  - Sessions in permission mode **Allow all** auto-approve extension launches (`auto_approve=true`); the default **Assisted** mode declines the launch in Autopilot sessions because it cannot show the prompt.
+  - A denied first launch attempt (`denied-no-approval-rule-and-could-not-request-from-user`) withdraws the dormant canvas declaration for that session; later attempts fail with `No canvas "context-detail" is registered`. The extension never launched and cannot re-register itself: fix the permission first, then reload extensions in that session (or reopen it) and retry.
+
+### Tests
+
+- Documentation-only change; 61/61 unit tests remain green.
 ## [3.0.4] — 2026-12-29
 
 ### Added

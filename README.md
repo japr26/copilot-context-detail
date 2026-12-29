@@ -141,23 +141,34 @@ node --test tests/model.test.mjs tests/history.test.mjs tests/i18n.test.mjs test
 
 ## Troubleshooting: launch blocked in other sessions
 
-The app requires explicit user consent before launching a user-scoped extension (the runtime `extension-launch` permission). When a session runs in **Autopilot**, the host cannot show that consent prompt, so `session.canvas.open` is declined before any extension code runs:
+The app requires explicit user consent before launching a user-scoped extension (the runtime `extension-launch` permission). Sessions running in **Autopilot** cannot show that consent prompt, so `session.canvas.open` is declined before any extension code runs:
 
 ```
 Extension "user:context-detail" could not launch: denied-no-approval-rule-and-could-not-request-from-user
 ```
 
-This is an app/runtime security control, not a panel failure: extensions are not allowed to relax session permissions themselves. Sessions that already hold a stored approval keep working; brand-new sessions only inherit a persisted approval.
+This is an app/runtime security control, not a panel failure: extensions are not allowed to relax session permissions themselves.
 
-To approve it once and use the panel in every session:
+### How long the approval lasts
 
-1. Open the session where you want the panel and switch it out of Autopilot (Interactive or Assisted mode).
-2. Run `/context-detail` (or open the Context detail canvas). The app asks for permission to launch the extension.
-3. Pick the option that remembers the approval, for example always allow it for any repository or folder and, when offered, for unattended sessions.
+- When you accept the app prompt, the approval is stored in `%USERPROFILE%\.copilot\permissions-config.json` under `locations` for the **working directory of that session** (kind `extension-permission-access`). Each chat session runs in its own folder (`~\.copilot\chats\<date>\<slug>`), so approving in one chat does **not** cover another chat or a new chat session. A project session's approval covers that project location.
+- A session whose permission mode is **Allow all** auto-approves extension launches (`auto_approve=true`), including while it is in Autopilot. The default **Assisted** mode needs the prompt, so a new Autopilot session is declined again.
 
-After that the runtime auto-approves the launch in later sessions, including Autopilot ones. Alternatively, a session whose permission mode is **Allow all** auto-approves extension launches, at the cost of relaxing the other approvals in that session.
+### Recommended setup
 
-When `/context-detail` is blocked, the command writes `launchPermission: true` to `commands.jsonl` and posts an ephemeral timeline message with these steps in the active language.
+1. To avoid prompts altogether, set the session (or the app's default session permission mode) to **Allow all** — at the cost of relaxing the other approvals in that session.
+2. Otherwise keep the session out of Autopilot when opening the panel, run `/context-detail` (or open the Context detail canvas) and accept the app's launch prompt. The runtime remembers that consent for the session's location only.
+
+### `No canvas "context-detail" is registered`
+
+If the first open attempt in a session is denied (`denied-no-approval-rule-and-could-not-request-from-user`), the runtime withdraws the dormant canvas declaration for that session. Later attempts then report:
+
+```
+Request session.canvas.open failed with message: No canvas "context-detail" is registered
+```
+
+The extension never launched, so it cannot re-register itself. Fix the permission first (**Allow all**, or leave Autopilot so the prompt can be shown), then **reload extensions in that session** (or reopen the session) and run `/context-detail` again. Denied attempts are recorded as `launchPermission: true` in `commands.jsonl`; the "not registered" failure comes from the runtime before any extension code is reached.
+
 ## Changelog and license
 
 - Changes: [CHANGELOG.md](CHANGELOG.md)

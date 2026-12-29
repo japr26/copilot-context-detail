@@ -141,23 +141,34 @@ node --test tests/model.test.mjs tests/history.test.mjs tests/i18n.test.mjs test
 
 ## Solución de problemas: lanzamiento bloqueado en otras sesiones
 
-La app exige consentimiento explícito del usuario antes de lanzar una extensión de ámbito de usuario (permiso `extension-launch` del runtime). Cuando una sesión está en modo **Autopilot**, el host no puede mostrar ese aviso de consentimiento, así que `session.canvas.open` se rechaza antes de que se ejecute código de la extensión:
+La app exige consentimiento explícito del usuario antes de lanzar una extensión de ámbito de usuario (permiso `extension-launch` del runtime). Las sesiones en modo **Autopilot** no pueden mostrar ese aviso, así que `session.canvas.open` se rechaza antes de que se ejecute código de la extensión:
 
 ```
 Extension "user:context-detail" could not launch: denied-no-approval-rule-and-could-not-request-from-user
 ```
 
-Es un control de seguridad de la app/runtime, no un fallo del panel: las extensiones no pueden relajar por sí mismas los permisos de la sesión. Las sesiones que ya tienen una aprobación guardada siguen funcionando; las sesiones nuevas solo heredan la aprobación persistida.
+Es un control de seguridad de la app/runtime, no un fallo del panel: las extensiones no pueden relajar por sí mismas los permisos de la sesión.
 
-Para aprobarlo una vez y usar el panel en todas las sesiones:
+### Cuánto dura la aprobación
 
-1. Abre la sesión donde quieras el panel y sal de Autopilot (modo Interactivo o Asistido).
-2. Ejecuta `/context-detail` (o abre el canvas Context detail). La app pide permiso para lanzar la extensión.
-3. Elige la opción que recuerda la aprobación, por ejemplo permitir siempre para cualquier repositorio o carpeta y, si aparece, para sesiones desatendidas.
+- Cuando aceptas el aviso de la app, la aprobación se guarda en `%USERPROFILE%\.copilot\permissions-config.json`, dentro de `locations`, para la **carpeta de trabajo de esa sesión** (tipo `extension-permission-access`). Cada sesión de chat usa su propia carpeta (`~\.copilot\chats\<fecha>\<slug>`), así que aprobar en un chat **no** cubre otro chat ni una sesión nueva. La aprobación de una sesión de proyecto cubre la ubicación de ese proyecto.
+- Una sesión con modo de permisos **Permitir todo** (Allow all) aprueba automáticamente los lanzamientos de extensiones (`auto_approve=true`), incluso en Autopilot. El modo por defecto **Asistido** (Assisted) necesita el aviso, por lo que una sesión nueva en Autopilot vuelve a rechazarse.
 
-Después, el runtime aprueba automáticamente el lanzamiento en las siguientes sesiones, incluidas las de Autopilot. Como alternativa, una sesión con modo de permisos **Permitir todo** (Allow all) aprueba automáticamente los lanzamientos de extensiones, a costa de relajar el resto de aprobaciones de esa sesión.
+### Configuración recomendada
 
-Cuando `/context-detail` queda bloqueado, el comando escribe `launchPermission: true` en `commands.jsonl` y publica un mensaje efímero en la línea de tiempo con estos pasos en el idioma activo.
+1. Para no depender de avisos, pon la sesión (o el modo de permisos por defecto de la app) en **Permitir todo** (Allow all); a cambio se relajan las demás aprobaciones de esa sesión.
+2. Si no, mantén la sesión fuera de Autopilot al abrir el panel, ejecuta `/context-detail` (o abre el canvas Context detail) y acepta el aviso de lanzamiento de la app. El runtime recuerda ese consentimiento solo para la ubicación de esa sesión.
+
+### `No canvas "context-detail" is registered`
+
+Si el primer intento de apertura en una sesión se rechaza (`denied-no-approval-rule-and-could-not-request-from-user`), el runtime retira la declaración dormida del canvas para esa sesión. Los intentos posteriores responden:
+
+```
+Request session.canvas.open failed with message: No canvas "context-detail" is registered
+```
+
+La extensión nunca llegó a lanzarse, así que no puede volver a registrarse sola. Corrige primero el permiso (**Permitir todo**, o sal de Autopilot para que se muestre el aviso), luego **recarga las extensiones en esa sesión** (o reabre la sesión) y ejecuta `/context-detail` de nuevo. Los intentos rechazados quedan como `launchPermission: true` en `commands.jsonl`; el fallo de "no registrado" viene del runtime antes de llegar a la extensión.
+
 ## Changelog y licencia
 
 - Cambios: [CHANGELOG.md](CHANGELOG.md)
